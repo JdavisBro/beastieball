@@ -6,6 +6,9 @@ import { BeastieLogEvent } from "./SaveType";
 import VIBES from "../../data/raw/vibes.json";
 import BEASTIE_DATA from "../../data/BeastieData";
 import MOVE_DIC from "../../data/MoveData";
+import useLocalization, {
+  LocalizationFunction,
+} from "../../localization/useLocalization";
 
 enum EventType {
   RECRUIT = 0,
@@ -47,7 +50,10 @@ const FRIEND_TYPE: { [key: number]: string } = {
   4: "Partner",
 };
 
-function eventText(event: BeastieLogEvent): React.ReactNode {
+function eventText(
+  event: BeastieLogEvent,
+  L: LocalizationFunction,
+): React.ReactNode {
   switch (event.event) {
     case EventType.RECRUIT: {
       const level = event.args[1];
@@ -57,7 +63,7 @@ function eventText(event: BeastieLogEvent): React.ReactNode {
       return (
         <>
           Recruited by {event.args[0]} from {level}. Their vibe was{" "}
-          {VIBES[event.args[2] as number] ?? event.args[2]}.
+          {L(VIBES[event.args[2] as number] ?? String(event.args[2]))}.
         </>
       );
     }
@@ -136,9 +142,11 @@ export default function EventElement({
 }: {
   event: BeastieLogEvent;
 }): React.ReactNode {
+  const { L } = useLocalization();
+
   const date = parseDate(event.date);
 
-  const text = eventText(event);
+  const text = eventText(event, L);
   if (!text) {
     return null;
   }

@@ -22,9 +22,9 @@ const BEASTIE_STAT_TEXT_OFFSET = navigator.userAgent.includes("Chrome/")
   : 22;
 
 const BEASTIE_PLAY_BEGIN = BEASTIE_SIZE[1] - 40;
-const BEASTIE_PLAY_SIZE = [98, 36];
+const BEASTIE_PLAY_SIZE = [106, 35];
 const BEASTIE_PLAY_BLOCK = 20;
-const BEASTIE_PLAY_GAP = 19;
+const BEASTIE_PLAY_GAP = 13;
 
 export enum DrawMode {
   Horizontal,
@@ -459,11 +459,14 @@ async function createTeamImage(
         );
       }
       // plays
+      const halftone_image = await loadImage("/halftone_miniplay.png");
       for (let i = 0; i < beastie.attklist.length; i++) {
         const move = MOVE_DIC[beastie.attklist[i]];
-        const color = TypeData[move.type].color;
+        const type = TypeData[move.type];
+        const color = type.color;
         const playx =
           startx + BEASTIE_PLAY_SIZE[0] * i + BEASTIE_PLAY_GAP * (i + 1);
+        // Halftone
         ctx.fillStyle = color;
         ctx.fillRect(
           playx,
@@ -471,6 +474,26 @@ async function createTeamImage(
           BEASTIE_PLAY_SIZE[0],
           BEASTIE_PLAY_SIZE[1],
         );
+        // deletes where the drawing image is transparent
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.drawImage(
+          halftone_image,
+          playx,
+          starty + BEASTIE_PLAY_BEGIN,
+          BEASTIE_PLAY_SIZE[0],
+          BEASTIE_PLAY_SIZE[1],
+        );
+        // draws on the transparent part
+        ctx.globalCompositeOperation = "destination-over";
+        ctx.fillStyle = type.darkColor;
+        ctx.fillRect(
+          playx,
+          starty + BEASTIE_PLAY_BEGIN,
+          BEASTIE_PLAY_SIZE[0],
+          BEASTIE_PLAY_SIZE[1],
+        );
+        ctx.globalCompositeOperation = "source-over";
+
         ctx.fillStyle = "black";
         ctx.fillRect(
           playx,

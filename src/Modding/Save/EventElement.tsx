@@ -1,5 +1,3 @@
-// import { MOVE_DIC } from "../../data/MoveData";
-// import WORLD_DATA from "../../data/WorldData";
 import TextTag from "../../shared/TextTag";
 import parseDate from "../../utils/gmdate";
 import styles from "./Beastie.module.css";
@@ -111,8 +109,8 @@ function eventText(event: BeastieLogEvent): React.ReactNode {
     case EventType.LEARNED_FRIEND_MOVE: {
       return (
         <TextTag>
-          Learned how to {MOVE_DIC[event.args[0]].name} from {event.args[1]},
-          their {FRIEND_TYPE[event.args[2] as number]}.
+          Learned how to {MOVE_DIC[event.args[0]]?.name ?? event.args[0]} from{" "}
+          {event.args[1]}, their {FRIEND_TYPE[event.args[2] as number]}.
         </TextTag>
       );
     }

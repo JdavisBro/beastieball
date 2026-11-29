@@ -35,6 +35,20 @@ export default class Randomizer {
       this.random();
     }
   }
+
+  shuffle(array: any[]) {
+    let length = array.length;
+    let last = 0;
+    let i = 0;
+    while (length) {
+      length -= 1;
+      i = Math.floor(this.random(length));
+      last = array[length];
+      array[length] = array[i];
+      array[i] = last;
+    }
+    return array;
+  }
 }
 
 const RCHAR_KEY = "0123456789BCDFGHJKLMNPQRTVWXY";

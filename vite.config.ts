@@ -110,6 +110,14 @@ const PRERENDER_PAGES: PrerenderPage[] = [
   },
 
   {
+    name: "randomizer.title",
+    description: "randomizer.description",
+    useBranding: true,
+    image: "/gameassets/sprMainmenu/29.png",
+    path: "/randomizer/",
+  },
+
+  {
     name: "Workshop",
     description: "Beastie Workshop Mod Editor",
     useBranding: true,

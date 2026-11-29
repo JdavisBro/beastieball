@@ -148,6 +148,7 @@ export default function Encounters() {
         forceLevel ?? encBeastie.level + bonus_levels,
         encounterId,
         encounterIndex,
+        encounter,
         overwrittenTrained,
         L,
       );
@@ -335,6 +336,7 @@ export default function Encounters() {
                       fromEncounterId={fromEncounterId}
                       fromEncounterIndex={fromEncounterIndex}
                       encBeastie={encBeastie}
+                      encounterData={encounter}
                       bonus_levels={
                         isLevelOverwritten
                           ? levelOverwrite - encBeastie.level

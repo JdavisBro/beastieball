@@ -1,0 +1,22 @@
+.teamContainer {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 4px;
+  gap: 8px;
+}
+
+.swapTable {
+  max-height: 470px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.beastieLink {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.beastieImg {
+  height: 2em;
+}

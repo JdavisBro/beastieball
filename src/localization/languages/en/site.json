@@ -644,5 +644,20 @@
       "selectPlay": "Select Play {num}",
       "sep": " - "
     }
+  },
+  "randomizer": {
+    "title": "Randomizer",
+    "description": "Preview randomizer seeds for Beastieball",
+    "seedLabel": "Seed: ",
+    "mode": {
+      "label": "Mode: ",
+      "regular": "Regular",
+      "chaos": "Chaos",
+      "clown": "Clown"
+    },
+    "sep": " - ",
+    "beastie": "Beastie",
+    "play": "Play",
+    "replacement": "Replacement"
   }
 }

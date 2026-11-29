@@ -29,11 +29,13 @@ export default function Beastie({
   levelOverwrite,
   maxCoaching,
   noMoveWarning,
+  moveMap,
 }: {
   teamBeastie: TeamBeastie;
   levelOverwrite?: number;
   maxCoaching?: boolean;
   noMoveWarning?: boolean;
+  moveMap?: Record<string, string>;
 }) {
   const { L, getLink, currentLanguage } = useLocalization();
 
@@ -166,7 +168,7 @@ export default function Beastie({
         {teamBeastie.attklist.map((moveId, index) => (
           <MoveViewMini
             key={moveId + index}
-            move={MOVE_DIC[moveId] ?? moveId}
+            move={MOVE_DIC[moveMap ? moveMap[moveId] : moveId] ?? moveId}
             impossible={
               !noMoveWarning && !beastiedata.attklist.includes(moveId)
             }

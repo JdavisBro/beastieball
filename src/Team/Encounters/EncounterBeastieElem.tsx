@@ -1,4 +1,4 @@
-import { EncounterBeastie } from "../../data/EncounterData";
+import { Encounter, EncounterBeastie } from "../../data/EncounterData";
 import styles from "./Encounters.module.css";
 import BEASTIE_DATA, { BeastieType } from "../../data/BeastieData";
 import Beastie from "../Beastie/Beastie";
@@ -53,16 +53,23 @@ export function encounterToTeamBeastie(
   level: number,
   encounterId: string,
   index: number,
+  encounterData: Encounter,
   overwrittenTrained: undefined | number,
   L: LocalizationFunction,
+  random?: Randomizer,
+  forceBeastieId?: string,
 ): TeamBeastie | null {
-  const beastieData = BEASTIE_DATA.get(encBeastie.specie || "shroom1");
+  const beastieData = BEASTIE_DATA.get(
+    forceBeastieId ?? (encBeastie.specie || "shroom1"),
+  );
   if (!beastieData) {
     return null;
   }
 
-  const randomizer = new Randomizer(1);
-  randomizer.randomizer_seed(hashCode(encounterId) + index);
+  const randomizer = random ?? new Randomizer(1);
+  if (random == undefined)
+    randomizer.randomizer_seed(hashCode(encounterId) + index);
+
   randomizer.spam_random(6); // trainings
   const scale = randomizer.random();
   const vibe = Math.floor(randomizer.random() * VIBES.length);
@@ -119,7 +126,7 @@ export function encounterToTeamBeastie(
         String(Math.round(randomizer.random(9)));
 
   let metamorphedBeastie = beastieData;
-  if (encBeastie.evolves) {
+  if (encounterData.scales && encBeastie.evolves) {
     let baby = BEASTIE_DATA.get(beastieData.family);
     const preMorphs = [];
     if (baby && baby.id != beastieData.id) {
@@ -262,18 +269,26 @@ export default function EncounterBeastieElem({
   fromEncounterId,
   fromEncounterIndex,
   encBeastie,
+  encounterData,
   bonus_levels,
   overwrittenTrained,
   setSeedOption,
+  random,
+  forceBeastieId,
+  moveMap,
 }: {
   encounterId: string;
   encounterIndex: number;
   fromEncounterId: string;
   fromEncounterIndex: number;
   encBeastie: EncounterBeastie;
+  encounterData: Encounter;
   bonus_levels: number;
   overwrittenTrained?: number;
   setSeedOption?: (value: string) => void;
+  random?: Randomizer;
+  forceBeastieId?: string;
+  moveMap?: Record<string, string>;
 }) {
   const { L, languageExtensionData } = useLocalization();
 
@@ -290,8 +305,11 @@ export default function EncounterBeastieElem({
         level,
         encounterId,
         encounterIndex,
+        encounterData,
         overwrittenTrained,
         L,
+        random,
+        forceBeastieId,
       ),
     [
       pid,
@@ -301,6 +319,8 @@ export default function EncounterBeastieElem({
       encounterId,
       encounterIndex,
       overwrittenTrained,
+      random,
+      forceBeastieId,
     ],
   );
 
@@ -327,7 +347,11 @@ export default function EncounterBeastieElem({
 
   return (
     <div className={styles.beastieContainer}>
-      <Beastie teamBeastie={teamBeastie} noMoveWarning={true} />
+      <Beastie
+        teamBeastie={teamBeastie}
+        noMoveWarning={true}
+        moveMap={moveMap}
+      />
       {setSeedOption && (
         <select
           title={`${encounterId}###${encounterIndex}`}

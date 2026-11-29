@@ -256,6 +256,16 @@ const routes: Array<RouteObject> = [
 
       {
         element: <LoaderComponent />,
+        path: "randomizer/",
+        loader: () =>
+          import("./Randomizer/Randomizer").then((m) => ({
+            component: m.default,
+          })),
+        shouldRevalidate: shouldRevalidate,
+      },
+
+      {
+        element: <LoaderComponent />,
         path: "workshop/",
         loader: () =>
           import("./Workshop/Workshop").then((m) => ({

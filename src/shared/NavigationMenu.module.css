@@ -42,7 +42,7 @@
   clip-path: polygon(0 0, 93% 0, 100% 100%, 7% 100%);
 }
 
-.menulink:is(:hover, :focus) {
+.menulink:is(:hover, :focus-visible) {
   background-image: repeating-linear-gradient(
     135deg,
     #ffaa55,
@@ -83,11 +83,11 @@
   visibility: hidden;
 }
 
-.menulink:is(:hover, :focus) > div > .images > .image {
+.menulink:is(:hover, :focus-visible) > div > .images > .image {
   visibility: hidden;
 }
 
-.menulink:is(:hover, :focus) > div > .images > .hoverimage {
+.menulink:is(:hover, :focus-visible) > div > .images > .hoverimage {
   visibility: visible;
 }
 
@@ -96,6 +96,27 @@
   white-space: pre;
   text-align: center;
   color: black;
+}
+
+.minimenuoption {
+  composes: animSelectableBackground from global;
+  margin-top: 14px;
+  padding: 8px 12px;
+  font-size: 1vw;
+  text-decoration: none;
+  clip-path: polygon(0 0, 95% 0, 100% 100%, 5% 100%);
+  color: black !important;
+  text-decoration: none !important;
+}
+
+.minimenuoption:is(:hover, :focus-visible) {
+  background-image: repeating-linear-gradient(
+    135deg,
+    #ffaa55,
+    #ffaa55 10px,
+    #ff8e4a 10px,
+    #ff8e4a 20px
+  ) !important;
 }
 
 .footer {

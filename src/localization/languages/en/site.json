@@ -35,6 +35,10 @@
     },
     "languageLabel": "Language: ",
     "experimentalPrefix": "🧪 ",
+    "navigation": {
+      "more": "More Tools",
+      "back": "Back Home"
+    },
     "pow": "POW",
     "def": "DEF",
     "types": {
@@ -659,5 +663,6 @@
     "beastie": "Beastie",
     "play": "Play",
     "replacement": "Replacement"
-  }
+  },
+  "workshop": { "title": "Workshop" }
 }

@@ -135,7 +135,7 @@ export default function Randomizer() {
         image="gameassets/sprMainmenu/29.png"
         url="randomizer/"
       />
-      <Header title={L("randomizer.title")} />
+      <Header title={L("randomizer.title")} returnButtonTo="/#more" />
       <BeastieRenderProvider>
         <MoveModalProvider>
           <br />

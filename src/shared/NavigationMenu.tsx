@@ -29,10 +29,28 @@ export function NavigationMenuOption(props: {
   );
 }
 
+export function MiniNavigationButton(props: {
+  text: string;
+  location: string;
+  target?: string;
+}) {
+  const { getLink } = useLocalization();
+  return (
+    <Link
+      className={styles.minimenuoption}
+      to={getLink(props.location)}
+      target={props.target ? props.target : "_self"}
+    >
+      {props.text}
+    </Link>
+  );
+}
+
 export function NavigationMenu(props: {
   children: React.ReactElement | React.ReactElement[];
   title?: string;
   note?: React.ReactNode;
+  end?: React.ReactNode;
 }): React.ReactNode {
   const { L } = useLocalization();
 
@@ -47,6 +65,7 @@ export function NavigationMenu(props: {
       </h1>
       {props.note}
       <div className={styles.options}>{props.children}</div>
+      {props.end}
       <div className={styles.sep}></div>
       <div className={styles.footer}>
         <NavIcons />

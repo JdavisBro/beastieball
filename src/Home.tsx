@@ -1,19 +1,19 @@
 import Events from "./Events/Events";
+import HomeMore from "./HomeMore";
 import useLocalization from "./localization/useLocalization";
-import { NavigationMenu, NavigationMenuOption } from "./shared/NavigationMenu";
+import {
+  MiniNavigationButton,
+  NavigationMenu,
+  NavigationMenuOption,
+} from "./shared/NavigationMenu";
 import OpenGraph from "./shared/OpenGraph";
+import { useLocation } from "react-router-dom";
 
-export default function Home(): React.ReactNode {
+function HomeNormal() {
   const { L } = useLocalization();
 
   return (
-    <NavigationMenu note={<Events />}>
-      <OpenGraph
-        title={L("common.branding")}
-        image="ball.png"
-        url=""
-        description={L("common.description")}
-      />
+    <>
       <NavigationMenuOption
         text={L("playdex.title")}
         image={"/gameassets/sprMainmenu/6.png"}
@@ -38,6 +38,36 @@ export default function Home(): React.ReactNode {
         hoverImage={"/gameassets/sprMainmenu/21.png"}
         location={"/team/"}
       />
+    </>
+  );
+}
+
+export default function Home(): React.ReactNode {
+  const { L } = useLocalization();
+
+  const { hash } = useLocation();
+
+  const more = hash == "#more";
+
+  return (
+    <NavigationMenu
+      note={<Events />}
+      end={
+        <MiniNavigationButton
+          text={
+            more ? L("common.navigation.back") : L("common.navigation.more")
+          }
+          location={more ? "/" : "/#more"}
+        />
+      }
+    >
+      <OpenGraph
+        title={L("common.branding")}
+        image="ball.png"
+        url=""
+        description={L("common.description")}
+      />
+      {more ? <HomeMore /> : <HomeNormal />}
     </NavigationMenu>
   );
 }

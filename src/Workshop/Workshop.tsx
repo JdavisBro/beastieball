@@ -510,7 +510,7 @@ export default function Workshop() {
         image="gameassets/sprMainmenu/12.png"
         url="workshop/"
       />
-      <Header title={L("workshop.title")} />
+      <Header title={L("workshop.title")} returnButtonTo="/#more" />
       {db && workshopData ? (
         <WorkshopInner
           db={db}

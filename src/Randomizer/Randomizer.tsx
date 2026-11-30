@@ -12,9 +12,9 @@ import MOVE_DIC, { Move } from "../data/MoveData";
 import InfoTabberHeader from "../shared/InfoTabber";
 import MoveModalProvider from "../shared/MoveModalProvider";
 import MoveViewMini from "../shared/MoveViewMini";
-import { MOVE_ATTACKS, MOVE_FULL_ORDER, MOVE_SUPPORT } from "./MoveOrder";
 import styles from "./Randomizer.module.css";
 import OpenGraph from "../shared/OpenGraph";
+import MOVE_FULL_ORDER from "./move_order.json";
 
 enum RandomizerMode {
   Regular,
@@ -40,7 +40,24 @@ function getBeastieMap(random: Randomize): BeastieType[] {
   return order;
 }
 
-const MOVES = MOVE_FULL_ORDER.map((moveId) => MOVE_DIC[moveId]);
+const MOVE_EXCLUDED = [
+  "chance",
+  "volley",
+  "move",
+  "tagout",
+  "xtra",
+  "defense",
+  "???",
+  "meter",
+  "doubleblock",
+];
+
+const MOVES = MOVE_FULL_ORDER.filter(
+  (move) => !MOVE_EXCLUDED.includes(move),
+).map((moveId) => MOVE_DIC[moveId]);
+
+const MOVE_ATTACKS = MOVES.filter((move) => move.type % 10 < 3);
+const MOVE_SUPPORT = MOVES.filter((move) => move.type % 10 >= 3);
 
 const MOVE_TO_INDEX = Object.fromEntries(
   MOVES.map((move, index) => [move.id, index]),
@@ -58,10 +75,10 @@ function getMoveMap(random: Randomize): Move[] | undefined {
   for (const move of MOVES) {
     if (move.type % 10 < 3) {
       if (move.id == "3actions") console.log(attacks[a_i], a_i);
-      new_moves.push(MOVE_DIC[attacks[a_i]]);
+      new_moves.push(attacks[a_i]);
       a_i += 1;
     } else {
-      new_moves.push(MOVE_DIC[supports[s_i]]);
+      new_moves.push(supports[s_i]);
       s_i += 1;
     }
   }

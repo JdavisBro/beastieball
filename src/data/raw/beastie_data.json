@@ -11576,17 +11576,28 @@
     "codename": "f55190eb63bbc7d66624a6ca7dc85d5f7687d3f1",
     "colormeta": null,
     "colors": [
-      { "array": [{ "color": 13816530, "x": 0 }] },
+      {
+        "array": [
+          { "color": 15545692, "x": 0.2133333333 },
+          { "color": 16153666, "x": 0.7266666667 }
+        ]
+      },
       {
         "array": [
           { "color": 16771154, "x": 0.2333333333 },
-          { "color": 16689664, "x": 0.7933333333 }
+          { "color": 16736318, "x": 0.7933333333 }
         ]
       },
       {
         "array": [
           { "color": 16772514, "x": 0.26 },
           { "color": 16773759, "x": 0.78 }
+        ]
+      },
+      {
+        "array": [
+          { "color": 16730190, "x": 0.27 },
+          { "color": 16744744, "x": 0.78 }
         ]
       }
     ],
@@ -11652,13 +11663,13 @@
       "hop_min_speed": 0.04,
       "hop_shake": 0,
       "hop_wobble": 0,
-      "move_accel": 0.4444444444,
-      "move_decel": 0.6666666667,
-      "move_pause_frames": [],
-      "move_speed": 1,
+      "move_accel": 0.5,
+      "move_decel": 0.5,
+      "move_pause_frames": [45, 44, 43, 46],
+      "move_speed": 0.8,
       "move_speed_start": 0,
       "move_to_idle_transition_anim": "",
-      "move_to_idle_transition_frames": [],
+      "move_to_idle_transition_frames": [49, 48, 50, 51, 52, 53, 54, 55],
       "offset_freq": 2000,
       "offset_rand_range": 0,
       "offset_seconds": 0.2,
@@ -11736,10 +11747,25 @@
     "roguelvl": -1,
     "scale": [0.85, 0.9],
     "shiny": [
-      { "array": [{ "color": 9586725, "x": 0 }] },
-      { "array": [{ "color": 16728908, "x": 0 }] },
-      { "array": [{ "color": 16732783, "x": 0.5 }] },
-      { "array": [{ "color": 16252852, "x": 0.5 }] }
+      {
+        "array": [
+          { "color": 9624315, "x": 0.5033333333 },
+          { "color": 16761581, "x": 0.5033333333 }
+        ]
+      },
+      {
+        "array": [
+          { "color": 5789784, "x": 0.4933333333 },
+          { "color": 14277081, "x": 0.4933333333 }
+        ]
+      },
+      { "array": [{ "color": 0, "x": 0.5 }] },
+      {
+        "array": [
+          { "color": 0, "x": 0.5066666667 },
+          { "color": 15198183, "x": 0.5066666667 }
+        ]
+      }
     ],
     "spr": "sprgloombox",
     "spr_alt": [],

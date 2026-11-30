@@ -20704,20 +20704,11 @@
         "frames": {
           "_": "class_canim_frames",
           "bpm_paired": [],
-          "endFrame": 9,
-          "startFrame": 9
+          "endFrame": 4,
+          "startFrame": 4
         }
       },
       "fall": {
-        "_": "class_char_animationdata",
-        "frames": {
-          "_": "class_canim_frames",
-          "bpm_paired": [],
-          "endFrame": 7,
-          "startFrame": 7
-        }
-      },
-      "good": {
         "_": "class_char_animationdata",
         "frames": {
           "_": "class_canim_frames",
@@ -20726,22 +20717,31 @@
           "startFrame": 8
         }
       },
+      "good": {
+        "_": "class_char_animationdata",
+        "frames": {
+          "_": "class_canim_frames",
+          "bpm_paired": [],
+          "endFrame": 3,
+          "startFrame": 3
+        }
+      },
       "idle": {
         "_": "class_char_animationdata",
         "frames": [
           {
             "_": "class_canim_frames",
             "bpm_paired": [],
-            "endFrame": 12,
-            "startFrame": 11,
-            "transitions": [1, 0, 0]
+            "endFrame": 2,
+            "transitions": [0, 1, 0]
           },
           {
             "_": "class_canim_frames",
             "bpm_paired": [],
-            "endFrame": 20,
-            "startFrame": 11,
-            "transitions": [0, 0, 1]
+            "endFrame": 42,
+            "sounds": { "23": 5, "24": 5, "_": "class_map" },
+            "startFrame": 9,
+            "transitions": [0]
           }
         ]
       },
@@ -20751,14 +20751,24 @@
       },
       "move": {
         "_": "class_char_animationdata",
-        "frames": {
-          "_": "class_canim_frames",
-          "bpm_paired": [],
-          "endFrame": 3,
-          "holds": { "2": 2, "_": "class_map" },
-          "sounds": { "3": -1, "_": "class_map" },
-          "startFrame": 2
-        }
+        "frames": [
+          {
+            "_": "class_canim_frames",
+            "bpm_paired": [],
+            "endFrame": 52,
+            "holds": { "2": 2, "_": "class_map" },
+            "sounds": { "3": -1, "_": "class_map" },
+            "startFrame": 43,
+            "transitions": [1]
+          },
+          {
+            "_": "class_canim_frames",
+            "bpm_paired": [],
+            "endFrame": 55,
+            "startFrame": 53,
+            "transitions": [1]
+          }
+        ]
       },
       "ready": {
         "_": "class_char_animationdata",
@@ -20774,8 +20784,8 @@
         "frames": {
           "_": "class_canim_frames",
           "bpm_paired": [],
-          "endFrame": 9,
-          "startFrame": 9
+          "endFrame": 4,
+          "startFrame": 4
         }
       },
       "spike": {
@@ -20783,8 +20793,8 @@
         "frames": {
           "_": "class_canim_frames",
           "bpm_paired": [],
-          "endFrame": 10,
-          "startFrame": 10
+          "endFrame": 7,
+          "startFrame": 7
         }
       },
       "stop": {
@@ -20801,14 +20811,20 @@
         }
       }
     },
-    "ball": { "x": 132, "y": -338 },
+    "ball": { "x": 66, "y": -420 },
     "colors": [
-      { "_": "class_gradient", "array": [{ "color": 13816530, "x": 0 }] },
+      {
+        "_": "class_gradient",
+        "array": [
+          { "color": 15545692, "x": 0.2133333333 },
+          { "color": 16153666, "x": 0.7266666667 }
+        ]
+      },
       {
         "_": "class_gradient",
         "array": [
           { "color": 16771154, "x": 0.2333333333 },
-          { "color": 16689664, "x": 0.7933333333 }
+          { "color": 16736318, "x": 0.7933333333 }
         ]
       },
       {
@@ -20816,6 +20832,13 @@
         "array": [
           { "color": 16772514, "x": 0.26 },
           { "color": 16773759, "x": 0.78 }
+        ]
+      },
+      {
+        "_": "class_gradient",
+        "array": [
+          { "color": 16730190, "x": 0.27 },
+          { "color": 16744744, "x": 0.78 }
         ]
       }
     ],
@@ -20825,24 +20848,45 @@
     "evo3": { "anim": "good", "scale": 2, "x": 0, "y": 0 },
     "loco_data": {
       "_": "locomotor",
-      "move_pause_frames": [],
-      "move_to_idle_transition_frames": []
+      "move_accel": 0.5,
+      "move_decel": 0.5,
+      "move_pause_frames": [45, 44, 43, 46],
+      "move_speed": 0.8,
+      "move_to_idle_transition_frames": [49, 48, 50, 51, 52, 53, 54, 55]
     },
-    "miss": { "x": -180, "y": -50 },
+    "miss": { "x": -185, "y": -51 },
     "partner": {
-      "angle": 329.3873901367,
-      "anim": "spike",
-      "x": 451,
-      "y": -446
+      "angle": 331.927520752,
+      "anim": "volley",
+      "x": 218,
+      "y": -323
     },
-    "ready": { "x": 207, "y": -616 },
+    "ready": { "x": 222, "y": -510 },
     "shiny": [
-      { "_": "class_gradient", "array": [{ "color": 9586725, "x": 0 }] },
-      { "_": "class_gradient", "array": [{ "color": 16728908, "x": 0 }] },
-      { "_": "class_gradient", "array": [{ "color": 16732783, "x": 0.5 }] },
-      { "_": "class_gradient", "array": [{ "color": 16252852, "x": 0.5 }] }
+      {
+        "_": "class_gradient",
+        "array": [
+          { "color": 9624315, "x": 0.5033333333 },
+          { "color": 16761581, "x": 0.5033333333 }
+        ]
+      },
+      {
+        "_": "class_gradient",
+        "array": [
+          { "color": 5789784, "x": 0.4933333333 },
+          { "color": 14277081, "x": 0.4933333333 }
+        ]
+      },
+      { "_": "class_gradient", "array": [{ "color": 0, "x": 0.5 }] },
+      {
+        "_": "class_gradient",
+        "array": [
+          { "color": 0, "x": 0.5066666667 },
+          { "color": 15198183, "x": 0.5066666667 }
+        ]
+      }
     ],
-    "splash": { "angle": -10, "anim": "ready", "x": 243, "y": -358 }
+    "splash": { "angle": -10, "anim": "ready", "x": 165, "y": -382 }
   },
   "_spruppercrust": {
     "anim_data": {

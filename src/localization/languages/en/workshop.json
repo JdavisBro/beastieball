@@ -57,6 +57,8 @@
       "exportIni": "Export Ini",
       "effects": {
         "title": "Effects:",
+        "delete": "×",
+        "deleteAlt": "Delete Effect",
         "new": "- Add New Effect -",
         "headerBoosts": "Boosts",
         "headerFeelings": "Feelings",

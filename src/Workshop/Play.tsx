@@ -640,16 +640,12 @@ function EffectSelect({
   effect,
   setEffect,
   deleteEffect,
-  moveEffect,
-  first,
-  last,
+  setIsDragged,
 }: {
   effect?: MoveEffect;
   setEffect: (effect: MoveEffect) => void;
   deleteEffect?: () => void;
-  moveEffect?: (dir: number) => void;
-  first?: boolean;
-  last?: boolean;
+  setIsDragged?: (dragged: boolean) => void;
 }) {
   const { L } = useLocalization();
 
@@ -689,7 +685,13 @@ function EffectSelect({
   }
 
   return (
-    <div style={{ display: "flex" }}>
+    <div
+      style={{ display: "flex" }}
+      draggable={!!effect}
+      onDrag={setIsDragged ? () => setIsDragged(true) : undefined}
+      onDragEnd={setIsDragged ? () => setIsDragged(false) : undefined}
+    >
+      {effect && <div className={styles.dragHandle}>≡</div>}
       {/* prettier-ignore */}
       <select
         value={effect ? effectInfo.hasNegative ? Math.abs(effect.eff) : effect.eff : -9999}
@@ -710,7 +712,7 @@ function EffectSelect({
         </option>
         {options}
       </select>
-      {effect && moveEffect && deleteEffect && (
+      {effect && deleteEffect && (
         <>
           {effectInfo.hasNegative ? (
             <select
@@ -737,16 +739,34 @@ function EffectSelect({
             effectInfo={effectInfo}
           />
           <div style={{ flex: "1 1 0" }}></div>
-          <button onClick={() => moveEffect(-1)} disabled={first}>
-            ^
+          <button
+            onClick={deleteEffect}
+            aria-label={L("workshop.play.effects.deleteAlt")}
+          >
+            {L("workshop.play.effects.delete")}
           </button>
-          <button onClick={() => moveEffect(1)} disabled={last}>
-            v
-          </button>
-          <button onClick={deleteEffect}>-</button>
         </>
       )}
     </div>
+  );
+}
+
+function EffectDropZone({ handleDropped }: { handleDropped: () => void }) {
+  return (
+    <div
+      className={styles.dropZone}
+      onDragOver={(event) => {
+        event.currentTarget.classList.add(styles.dropZoneHover);
+        event.preventDefault();
+      }}
+      onDragLeave={(event) =>
+        event.currentTarget.classList.remove(styles.dropZoneHover)
+      }
+      onDrop={(event) => {
+        event.currentTarget.classList.remove(styles.dropZoneHover);
+        handleDropped();
+      }}
+    />
   );
 }
 
@@ -764,6 +784,7 @@ export default function WorkshopEditPlay({
   const [idAccum, setIdAccum] = useState(0);
 
   const [pow, setPow] = useState(String(play.pow));
+  const [dragged, setDragged] = useState(-1);
 
   const setKey: <T extends keyof WorkshopPlay>(
     key: T,
@@ -774,6 +795,13 @@ export default function WorkshopEditPlay({
   };
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const moveEffect = (from: number, to: number) => {
+    const eff2 = play.effects[to];
+    play.effects[to] = play.effects[from];
+    play.effects[from] = eff2;
+    setKey("effects", play.effects);
+  };
 
   return (
     <>
@@ -987,36 +1015,39 @@ export default function WorkshopEditPlay({
           ))}
         </div>
         <div>{L("workshop.play.effects.title")}</div>
-        <div className={styles.effectBox}>
+        <div className={dragged >= 0 ? styles.draggedOver : styles.effectBox}>
+          <div className={styles.effect}>
+            <EffectDropZone handleDropped={() => moveEffect(dragged, 0)} />
+          </div>
           {play.effects.map((eff, index) => (
-            <EffectSelect
-              key={index}
-              effect={eff}
-              setEffect={(effect) => {
-                const callback = EFFECT_INFO.find(
-                  (info) => info.id == effect.eff,
-                )?.effChangeCallback;
-                if (callback) {
-                  effect = callback(effect);
-                } else if (typeof effect.pow == "string") {
-                  effect.pow = 0;
+            <div className={styles.effect}>
+              <EffectSelect
+                key={index}
+                effect={eff}
+                setEffect={(effect) => {
+                  const callback = EFFECT_INFO.find(
+                    (info) => info.id == effect.eff,
+                  )?.effChangeCallback;
+                  if (callback) {
+                    effect = callback(effect);
+                  } else if (typeof effect.pow == "string") {
+                    effect.pow = 0;
+                  }
+                  play.effects[index] = effect;
+                  setKey("effects", play.effects);
+                }}
+                deleteEffect={() => {
+                  play.effects.splice(index, 1);
+                  setKey("effects", play.effects);
+                }}
+                setIsDragged={(dragged) => setDragged(dragged ? index : -1)}
+              />
+              <EffectDropZone
+                handleDropped={() =>
+                  moveEffect(dragged, index + (index >= dragged ? 0 : 1))
                 }
-                play.effects[index] = effect;
-                setKey("effects", play.effects);
-              }}
-              deleteEffect={() => {
-                play.effects.splice(index, 1);
-                setKey("effects", play.effects);
-              }}
-              moveEffect={(dir) => {
-                const eff2 = play.effects[index + dir];
-                play.effects[index + dir] = eff;
-                play.effects[index] = eff2;
-                setKey("effects", play.effects);
-              }}
-              first={index == 0}
-              last={index == play.effects.length - 1}
-            />
+              />
+            </div>
           ))}
           <EffectSelect
             setEffect={(effect) => {

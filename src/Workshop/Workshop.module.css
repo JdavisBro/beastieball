@@ -6,6 +6,41 @@
   margin-left: 12px;
 }
 
+.effect {
+  position: relative;
+}
+
+.dragHandle {
+  cursor: grab;
+  min-width: 16px;
+  user-select: none;
+}
+
+.dropZone {
+  position: absolute;
+  bottom: calc(-1lh / 2);
+  width: 100%;
+  height: 1lh;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.draggedOver .dropZone {
+  pointer-events: auto;
+}
+
+.dropZoneHover {
+  /* background-color: aqua !important; */
+  background: linear-gradient(
+    180deg,
+    transparent 35%,
+    aqua 35%,
+    aqua 50%,
+    aqua 65%,
+    transparent 65%
+  ) !important;
+}
+
 .boxContent {
   composes: infoBoxContent from global;
   display: flex;
@@ -20,6 +55,10 @@
 .effectBox {
   display: flex;
   flex-direction: column;
+}
+
+.draggedOver {
+  composes: effectBox;
 }
 
 .playBox {

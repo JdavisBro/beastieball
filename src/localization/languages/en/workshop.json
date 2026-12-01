@@ -15,7 +15,9 @@
       "load": "Load Zip"
     },
     "play": {
-      "title": "Play {index}: {name}",
+      "title": "Plays",
+      "playName": "{index} - {name}",
+      "add": "+",
       "name": "Name: ",
       "type": "Type: ",
       "pow": "Pow: ",

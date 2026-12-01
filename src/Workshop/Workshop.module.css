@@ -1,3 +1,11 @@
+.separator {
+  margin-top: 4px;
+}
+
+.indented {
+  margin-left: 12px;
+}
+
 .boxContent {
   composes: infoBoxContent from global;
   display: flex;

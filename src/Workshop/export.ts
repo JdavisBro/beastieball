@@ -106,10 +106,10 @@ export function saveZip(workshopData: WorkshopData, L: LocalizationFunction) {
       },
     }),
   );
-  const doneFilenames: string[] = [];
+  const playFilenames: string[] = [];
   for (const play of workshopData.plays) {
     zip.file(
-      `${base}/${sanitizeFilename(play.name, doneFilenames)}/play_data.ini`,
+      `${base}/Plays/${sanitizeFilename(play.name, playFilenames)}/play_data.ini`,
       createPlayIni(play, L),
     );
   }

@@ -29,7 +29,8 @@
   pointer-events: auto;
 }
 
-.dropZoneHover {
+.dropZoneHover,
+.draggedTouched .dropZone {
   /* background-color: aqua !important; */
   background: linear-gradient(
     180deg,
@@ -39,6 +40,10 @@
     aqua 65%,
     transparent 65%
   ) !important;
+}
+
+.draggedTouched .effectBox {
+  pointer-events: none;
 }
 
 .boxContent {
@@ -59,6 +64,18 @@
 
 .draggedOver {
   composes: effectBox;
+}
+
+.draggedTouched {
+  composes: draggedOver;
+}
+
+.effectSelect {
+  display: flex;
+}
+
+.draggedTouched .effectSelect {
+  pointer-events: none;
 }
 
 .playBox {

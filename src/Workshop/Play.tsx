@@ -645,7 +645,7 @@ function EffectSelect({
   effect?: MoveEffect;
   setEffect: (effect: MoveEffect) => void;
   deleteEffect?: () => void;
-  setIsDragged?: (dragged: boolean) => void;
+  setIsDragged?: (dragged: boolean, touch?: boolean) => void;
 }) {
   const { L } = useLocalization();
 
@@ -686,12 +686,26 @@ function EffectSelect({
 
   return (
     <div
-      style={{ display: "flex" }}
+      className={styles.effectSelect}
       draggable={!!effect}
       onDrag={setIsDragged ? () => setIsDragged(true) : undefined}
       onDragEnd={setIsDragged ? () => setIsDragged(false) : undefined}
     >
-      {effect && <div className={styles.dragHandle}>≡</div>}
+      {effect && (
+        <div
+          className={styles.dragHandle}
+          onTouchEnd={
+            setIsDragged
+              ? (event) => {
+                  setIsDragged(true, true);
+                  event.stopPropagation();
+                }
+              : undefined
+          }
+        >
+          ≡
+        </div>
+      )}
       {/* prettier-ignore */}
       <select
         value={effect ? effectInfo.hasNegative ? Math.abs(effect.eff) : effect.eff : -9999}
@@ -766,6 +780,10 @@ function EffectDropZone({ handleDropped }: { handleDropped: () => void }) {
         event.currentTarget.classList.remove(styles.dropZoneHover);
         handleDropped();
       }}
+      onTouchEnd={(event) => {
+        handleDropped();
+        event.preventDefault();
+      }}
     />
   );
 }
@@ -785,6 +803,7 @@ export default function WorkshopEditPlay({
 
   const [pow, setPow] = useState(String(play.pow));
   const [dragged, setDragged] = useState(-1);
+  const [touched, setTouched] = useState(false);
 
   const setKey: <T extends keyof WorkshopPlay>(
     key: T,
@@ -799,6 +818,12 @@ export default function WorkshopEditPlay({
   const moveEffect = (from: number, to: number) => {
     play.effects.splice(to, 0, play.effects.splice(from, 1)[0]);
     setKey("effects", play.effects);
+  };
+
+  const handleDrop = (index: number) => {
+    moveEffect(dragged, index == -1 ? 0 : index + (index >= dragged ? 0 : 1));
+    setDragged(-1);
+    setTouched(false);
   };
 
   return (
@@ -985,7 +1010,6 @@ export default function WorkshopEditPlay({
             beastieId={undefined}
             setBeastieId={(beastie) => {
               if (!beastie) return;
-              console.log(play.learnedby);
               setKey(
                 "learnedby",
                 play.learnedby.includes(beastie)
@@ -1013,9 +1037,17 @@ export default function WorkshopEditPlay({
           ))}
         </div>
         <div>{L("workshop.play.effects.title")}</div>
-        <div className={dragged >= 0 ? styles.draggedOver : styles.effectBox}>
+        <div
+          className={
+            dragged >= 0
+              ? touched
+                ? styles.draggedTouched
+                : styles.draggedOver
+              : styles.effectBox
+          }
+        >
           <div className={styles.effect}>
-            <EffectDropZone handleDropped={() => moveEffect(dragged, 0)} />
+            <EffectDropZone handleDropped={() => handleDrop(-1)} />
           </div>
           {play.effects.map((eff, index) => (
             <div className={styles.effect}>
@@ -1038,13 +1070,12 @@ export default function WorkshopEditPlay({
                   play.effects.splice(index, 1);
                   setKey("effects", play.effects);
                 }}
-                setIsDragged={(dragged) => setDragged(dragged ? index : -1)}
+                setIsDragged={(isDragged, touch) => {
+                  setDragged(isDragged ? index : -1);
+                  if (touch) setTouched(true);
+                }}
               />
-              <EffectDropZone
-                handleDropped={() =>
-                  moveEffect(dragged, index + (index >= dragged ? 0 : 1))
-                }
-              />
+              <EffectDropZone handleDropped={() => handleDrop(index)} />
             </div>
           ))}
           <EffectSelect

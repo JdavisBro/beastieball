@@ -89,7 +89,7 @@ export default function saveGif(
   }
 
   const transitionedto: Record<number, number> = {};
-  frames.forEach((value) => {
+  for (const value of frames) {
     if (value?.transitions) {
       value?.transitions.forEach((target, index, array) => {
         if (array.indexOf(target) == index) {
@@ -97,7 +97,7 @@ export default function saveGif(
         }
       });
     }
-  });
+  }
 
   let anim_loops =
     !anim.loop ||
@@ -111,7 +111,8 @@ export default function saveGif(
     (value, index) =>
       transitionedto[index] == maxTransitioned &&
       (!value.transitions?.every((transition) => transition == index) ||
-        (everyTransition.length == 1 && everyTransition[0] == index)),
+        (everyTransition.length == 1 && everyTransition[0] == index) ||
+        frames.every((frame) => (frame.transitions?.length ?? 0) <= 1)),
   );
   basegroup =
     basegroup != -1 &&

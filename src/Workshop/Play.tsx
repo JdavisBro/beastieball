@@ -724,8 +724,8 @@ function EffectSelect({
                 })
               }
             >
-              <option value={1}>After Hit</option>
-              <option value={-1}>Before Hit</option>
+              <option value={1}>{L("workshop.play.afterHit")}</option>
+              <option value={-1}>{L("workshop.play.beforeHit")}</option>
             </select>
           ) : undefined}
           <TargetSelector

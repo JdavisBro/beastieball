@@ -155,6 +155,8 @@
         "FeelAware": "Feel AWARE",
         "AdditionalPercent": "Additional Damage %"
       },
+      "afterHit": "After Hit",
+      "beforeHit": "Before Hit",
       "damageAdjust": {
         "addStamina": "Add user's STAMINA to Pow",
         "userLowerStamina": "Strongest when user has less STAMINA",

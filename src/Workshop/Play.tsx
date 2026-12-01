@@ -797,9 +797,7 @@ export default function WorkshopEditPlay({
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const moveEffect = (from: number, to: number) => {
-    const eff2 = play.effects[to];
-    play.effects[to] = play.effects[from];
-    play.effects[from] = eff2;
+    play.effects.splice(to, 0, play.effects.splice(from, 1)[0]);
     setKey("effects", play.effects);
   };
 

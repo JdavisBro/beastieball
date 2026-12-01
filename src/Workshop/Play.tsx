@@ -837,68 +837,72 @@ export default function WorkshopEditPlay({
               setValue={(new_value) => setKey("name", new_value)}
             />
           </label>{" "}
-          <MoveSelect
-            move={undefined}
-            setMove={(move) => {
-              if (!move) return;
-              setPlay({
-                name: L(move.name),
-                type: move.type,
-                pow: move.pow,
-                use: move.use,
-                target: move.targ,
-                effects: move.eff,
-                learnedby: [...BEASTIE_DATA.values()]
-                  .filter(
-                    (beastie) =>
-                      beastie.attklist.some((id) => id == move.id) &&
-                      !beastie.learnset.some(([, id]) => id == move.id),
-                  )
-                  .map((beastie) => beastie.id),
-              });
-              setPow(String(move.pow));
-              setIdAccum(idAccum + 1);
-            }}
-            hashName={"Import"}
-            header={L("workshop.play.import")}
-            textOverride={L("workshop.play.import")}
-          />
-          <button
-            onClick={() => {
-              if (fileInputRef.current) fileInputRef.current.click();
-            }}
-          >
-            {L("workshop.play.importIni")}
-          </button>
-          <input
-            type="file"
-            onChange={(event) =>
-              event.currentTarget.files?.[0]
-                ?.text()
-                .then((ini) => {
-                  const play = loadPlayFromIni(ini, L);
-                  if (!play) return;
-                  setPlay(play);
-                  setIdAccum(idAccum + 1);
-                })
-                .catch((reason) => console.log(reason))
-            }
-            accept=".ini"
-            style={{ display: "none" }}
-            onClick={(event) => (event.currentTarget.value = "")}
-            ref={fileInputRef}
-          />
-          <button
-            onClick={() => {
-              const a = document.createElement("a");
-              a.href = URL.createObjectURL(new Blob([createPlayIni(play, L)]));
-              a.download = `${play.name}.ini`;
-              a.click();
-            }}
-          >
-            {L("workshop.play.exportIni")}
-          </button>
-          <button onClick={deletePlay}>{L("workshop.play.delete")}</button>
+          <div>
+            <MoveSelect
+              move={undefined}
+              setMove={(move) => {
+                if (!move) return;
+                setPlay({
+                  name: L(move.name),
+                  type: move.type,
+                  pow: move.pow,
+                  use: move.use,
+                  target: move.targ,
+                  effects: move.eff,
+                  learnedby: [...BEASTIE_DATA.values()]
+                    .filter(
+                      (beastie) =>
+                        beastie.attklist.some((id) => id == move.id) &&
+                        !beastie.learnset.some(([, id]) => id == move.id),
+                    )
+                    .map((beastie) => beastie.id),
+                });
+                setPow(String(move.pow));
+                setIdAccum(idAccum + 1);
+              }}
+              hashName={"Import"}
+              header={L("workshop.play.import")}
+              textOverride={L("workshop.play.import")}
+            />
+            <button
+              onClick={() => {
+                if (fileInputRef.current) fileInputRef.current.click();
+              }}
+            >
+              {L("workshop.play.importIni")}
+            </button>
+            <input
+              type="file"
+              onChange={(event) =>
+                event.currentTarget.files?.[0]
+                  ?.text()
+                  .then((ini) => {
+                    const play = loadPlayFromIni(ini, L);
+                    if (!play) return;
+                    setPlay(play);
+                    setIdAccum(idAccum + 1);
+                  })
+                  .catch((reason) => console.log(reason))
+              }
+              accept=".ini"
+              style={{ display: "none" }}
+              onClick={(event) => (event.currentTarget.value = "")}
+              ref={fileInputRef}
+            />
+            <button
+              onClick={() => {
+                const a = document.createElement("a");
+                a.href = URL.createObjectURL(
+                  new Blob([createPlayIni(play, L)]),
+                );
+                a.download = `${play.name}.ini`;
+                a.click();
+              }}
+            >
+              {L("workshop.play.exportIni")}
+            </button>
+            <button onClick={deletePlay}>{L("workshop.play.delete")}</button>
+          </div>
         </div>
         <label>
           {L("workshop.play.type")}

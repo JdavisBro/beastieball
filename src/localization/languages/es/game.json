@@ -1085,5 +1085,7 @@
   "movessetup_movedefine_209": "Desfilar",
   "_map_Gurgle Gulch": "Barranco Borboteo",
   "_map_Howling Bluffs": "Riscos Ululantes ",
-  "_map_Whisper Peak": "Pico Susurro"
+  "_map_Whisper Peak": "Pico Susurro",
+  "movedefine_060": "nearest opponent and self",
+  "_map_Rest House": "Rest House"
 }

@@ -20193,7 +20193,7 @@
       "lane_straight_fear": 0,
       "max_paths": 120,
       "meter": 1,
-      "point": 0,
+      "point": -1,
       "prediction": 1,
       "prefer_target": 0,
       "secondary": 0,

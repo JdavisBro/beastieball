@@ -216,7 +216,8 @@
         "otherTeam": "Other Team",
         "nearestEnemy": "Nearest Enemy",
         "frontRowActiveTeam": "Front Row Active Team",
-        "userAndTarget": "User and Target"
+        "userAndTarget": "User and Target",
+        "userAndNearestOpponent": "User and Nearest Opponent"
       },
       "field": {
         "ally": "Ally Field",

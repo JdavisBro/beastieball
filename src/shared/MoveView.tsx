@@ -34,6 +34,7 @@ const TARGET_STRINGS: Record<number, string> = {
   10: "movedefine_051", // front row active team
   11: "movedefine_034", // active team
   12: "movedefine_052", // target and self
+  13: "movedefine_060", // nearest opponent and self
 };
 
 const ALT_TARGET_STRINGS: Record<number, string> = {
@@ -115,9 +116,9 @@ function getEffectString(
     effect.targ
   ];
   if (targKey == undefined) {
-    console.log(`Target ${effect.targ} undefined!! ${effect}`);
+    console.log(`Target ${effect.targ} undefined!!`, effect);
   }
-  const target = L(targKey);
+  const target = targKey ? L(targKey) : "???";
 
   let target_field = FIELD_TARGET[effect.targ]
     ? L(FIELD_TARGET[effect.targ])

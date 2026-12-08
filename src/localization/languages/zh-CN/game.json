@@ -1085,5 +1085,7 @@
   "movessetup_movedefine_209": "猫步",
   "_map_Gurgle Gulch": "潺潺峡谷",
   "_map_Howling Bluffs": "呼啸峭壁",
-  "_map_Whisper Peak": "低语山峰"
+  "_map_Whisper Peak": "低语山峰",
+  "movedefine_060": "nearest opponent and self",
+  "_map_Rest House": "Rest House"
 }

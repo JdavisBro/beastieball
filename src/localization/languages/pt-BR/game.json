@@ -1085,5 +1085,7 @@
   "movessetup_movedefine_209": "Desfile",
   "_map_Gurgle Gulch": "Ravina Borbulhante",
   "_map_Howling Bluffs": "Falésias Uivantes",
-  "_map_Whisper Peak": "Pico do Sussurro"
+  "_map_Whisper Peak": "Pico do Sussurro",
+  "movedefine_060": "nearest opponent and self",
+  "_map_Rest House": "Rest House"
 }

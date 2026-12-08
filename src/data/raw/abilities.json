@@ -40,7 +40,7 @@
     "name": "¦abilitiessetup_abilitydefine_096¦"
   },
   "avenger": {
-    "desc": "¦abilitiessetup_abilitydefine_053¬0¬1.2¬1¬[sprStatus,5]¦statuseffectstuff_006¦¦",
+    "desc": "¦abilitiessetup_abilitydefine_053¬1¬[sprStatus,5]¦statuseffectstuff_006¦¬0¬1.2¦",
     "id": "avenger",
     "name": "¦abilitiessetup_abilitydefine_054¦"
   },
@@ -95,7 +95,7 @@
     "name": "¦abilitiessetup_abilitydefine_176¦"
   },
   "crowdheal": {
-    "desc": "¦abilitiessetup_abilitydefine_211¬1¬6¬0¬¦fieldeffectstuff_001¦¦",
+    "desc": "¦abilitiessetup_abilitydefine_211¬0¬¦fieldeffectstuff_001¦¬1¬6¦",
     "id": "crowdheal",
     "name": "¦abilitiessetup_abilitydefine_212¦"
   },
@@ -120,7 +120,7 @@
     "name": "¦abilitiessetup_abilitydefine_280¦"
   },
   "defender": {
-    "desc": "¦abilitiessetup_abilitydefine_055¬0¬1.3¬1¬[sprStatus,5]¦statuseffectstuff_006¦¦",
+    "desc": "¦abilitiessetup_abilitydefine_055¬0¬1.33¬1¬[sprStatus,5]¦statuseffectstuff_006¦¦",
     "id": "defender",
     "name": "¦abilitiessetup_abilitydefine_056¦"
   },
@@ -195,7 +195,7 @@
     "name": "¦abilitiessetup_abilitydefine_199¦"
   },
   "flee": {
-    "desc": "¦abilitiessetup_abilitydefine_037¬0¬50¦",
+    "desc": "¦abilitiessetup_abilitydefine_037¬0¬40¦",
     "id": "flee",
     "name": "¦abilitiessetup_abilitydefine_038¦"
   },
@@ -235,7 +235,7 @@
     "name": "¦abilitiessetup_abilitydefine_182¦"
   },
   "guts": {
-    "desc": "¦abilitiessetup_abilitydefine_051¬4¬1.3¬0¬[sprStatus,6]¦statuseffectstuff_007¦¬1¬[sprStatus,0]¦statuseffectstuff_001¦¬2¬[sprStatus,11]¦statuseffectstuff_012¦¬3¬[sprStatus,18]¦statuseffectstuff_029¦¦",
+    "desc": "¦abilitiessetup_abilitydefine_051¬0¬[sprStatus,6]¦statuseffectstuff_007¦¬1¬[sprStatus,0]¦statuseffectstuff_001¦¬2¬[sprStatus,11]¦statuseffectstuff_012¦¬3¬[sprStatus,18]¦statuseffectstuff_029¦¬4¬1.3¦",
     "id": "guts",
     "name": "¦abilitiessetup_abilitydefine_052¦"
   },
@@ -265,7 +265,7 @@
     "name": "¦abilitiessetup_abilitydefine_070¦"
   },
   "lifeorb": {
-    "desc": "¦abilitiessetup_abilitydefine_039¬0¬1.2¬1¬15¦",
+    "desc": "¦abilitiessetup_abilitydefine_039¬0¬1.2¬2¬+1¬3¬[sprStatus,6]¦statuseffectstuff_007¦¦",
     "id": "lifeorb",
     "name": "¦abilitiessetup_abilitydefine_040¦"
   },
@@ -490,17 +490,17 @@
     "name": "¦abilitiessetup_abilitydefine_006¦"
   },
   "starter_b": {
-    "desc": "¦abilitiessetup_abilitydefine_019¬0¬50%¬1¬34¦",
+    "desc": "¦abilitiessetup_abilitydefine_019¬1¬34¬0¬50%¦",
     "id": "starter_b",
     "name": "¦abilitiessetup_abilitydefine_020¦"
   },
   "starter_h": {
-    "desc": "¦abilitiessetup_abilitydefine_025¬0¬50%¬1¬34¦",
+    "desc": "¦abilitiessetup_abilitydefine_025¬1¬34¬0¬50%¦",
     "id": "starter_h",
     "name": "¦abilitiessetup_abilitydefine_026¦"
   },
   "starter_m": {
-    "desc": "¦abilitiessetup_abilitydefine_027¬0¬50%¬1¬34¦",
+    "desc": "¦abilitiessetup_abilitydefine_027¬1¬34¬0¬50%¦",
     "id": "starter_m",
     "name": "¦abilitiessetup_abilitydefine_028¦"
   },

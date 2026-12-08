@@ -208,6 +208,9 @@ const DEFAULT_EFFECT_INFO: TemplateEffectInfo &
         <option value={12}>
           {L("workshop.play.effectTarget.userAndTarget")}
         </option>
+        <option value={13}>
+          {L("workshop.play.effectTarget.userAndNearestOpponent")}
+        </option>
       </select>
     );
   },

@@ -37,15 +37,8 @@ const TARGET_STRINGS: Record<number, string> = {
 };
 
 const ALT_TARGET_STRINGS: Record<number, string> = {
-  0: "movedefine_032", // self
-  1: "movedefine_033", // ally
-  2: "movedefine_034", // active team
+  ...TARGET_STRINGS,
   3: "movedefine_042", // benched ally
-  6: "movedefine_038", // entire team
-  7: "movedefine_045", // entire field
-  8: "movedefine_040", // other team
-  9: "movedefine_041", // nearest enemy
-  11: "movedefine_034", // active team
 };
 
 const FIELD_TARGET: Record<number, string> = {
@@ -253,7 +246,7 @@ function getEffectString(
             "movedefine_058", // to ally row
             "movedefine_059", // to ally lane
             undefined,
-            "movedefine_016", // forward
+            "movedefine_018", // to opposite row
           ][effect.pow] ?? "movedefine_015", // backward
         ),
         ...target_placeholders,
@@ -739,7 +732,7 @@ export function getMoveDesc(move: Move, L: LocalizationFunction) {
         getEffectString(
           effect,
           attack,
-          !attack && (move.targ == 0 || move.targ == 8),
+          !attack && move.targ == 8,
           args,
           move,
           L,

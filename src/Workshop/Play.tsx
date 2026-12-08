@@ -789,10 +789,12 @@ function EffectDropZone({ handleDropped }: { handleDropped: () => void }) {
 }
 
 export default function WorkshopEditPlay({
+  tab,
   play,
   setPlay,
   deletePlay,
 }: {
+  tab: number;
   play: WorkshopPlay;
   setPlay: React.Dispatch<React.SetStateAction<WorkshopPlay>>;
   deletePlay: () => void;
@@ -1101,7 +1103,7 @@ export default function WorkshopEditPlay({
         <CustomErrorBoundary fallbackClassName="">
           <MoveView
             move={{
-              id: String(idAccum),
+              id: `${tab}-${idAccum}`,
               name: play.name,
               type: play.type,
               use: play.use,

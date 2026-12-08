@@ -176,6 +176,7 @@ function WorkshopPlays({ workshopData, setWorkshopData, visible }: TabProps) {
       />
       {play && (
         <WorkshopEditPlay
+          tab={tab}
           play={play}
           setPlay={(new_play) =>
             setWorkshopData((old_data) => {

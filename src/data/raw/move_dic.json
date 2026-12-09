@@ -364,7 +364,7 @@
     "id": "careful",
     "name": "¦movessetup_movedefine_038¦",
     "pow": 45,
-    "price": 50,
+    "price": 0,
     "targ": 12,
     "type": 1,
     "use": 0
@@ -560,18 +560,15 @@
     "use": 0
   },
   "curse": {
-    "bt_tags": [24, 28, 29, 46],
+    "bt_tags": [24, 29, 46],
     "desc_tagids": [],
     "desc_tags": [],
     "description": null,
-    "eff": [
-      { "eff": 0, "pow": 1, "targ": 0 },
-      { "eff": 3, "pow": 1, "targ": 0 }
-    ],
+    "eff": [{ "eff": 99, "pow": 1, "targ": 0 }],
     "id": "curse",
     "name": "¦movessetup_movedefine_114¦",
     "pow": 0,
-    "price": 20,
+    "price": 15,
     "targ": 1,
     "type": 4,
     "use": 0
@@ -1313,7 +1310,7 @@
     "id": "kick",
     "name": "¦movessetup_movedefine_205¦",
     "pow": 65,
-    "price": 25,
+    "price": 0,
     "targ": 8,
     "type": 0,
     "use": 0
@@ -1563,7 +1560,7 @@
     "id": "minddown",
     "name": "¦movessetup_movedefine_049¦",
     "pow": 70,
-    "price": 25,
+    "price": 0,
     "targ": 0,
     "type": 1,
     "use": 0
@@ -2277,7 +2274,7 @@
     "id": "shieldbreaker",
     "name": "¦movessetup_movedefine_047¦",
     "pow": 70,
-    "price": 45,
+    "price": 0,
     "targ": 0,
     "type": 1,
     "use": 0
@@ -2361,7 +2358,7 @@
     "id": "snore",
     "name": "¦movessetup_movedefine_040¦",
     "pow": 70,
-    "price": 30,
+    "price": 0,
     "targ": 0,
     "type": 1,
     "use": 0
@@ -2473,7 +2470,7 @@
     "id": "starterside",
     "name": "¦movessetup_movedefine_091¦",
     "pow": 35,
-    "price": 50,
+    "price": 0,
     "targ": 12,
     "type": 2,
     "use": 0
@@ -2657,10 +2654,7 @@
     "desc_tagids": [],
     "desc_tags": [],
     "description": null,
-    "eff": [
-      { "eff": 0, "pow": -1, "targ": 0 },
-      { "eff": 3, "pow": -1, "targ": 0 }
-    ],
+    "eff": [{ "eff": 99, "pow": -1, "targ": 0 }],
     "id": "superpower",
     "name": "¦movessetup_movedefine_032¦",
     "pow": 110,
@@ -3046,7 +3040,7 @@
     "id": "wornout",
     "name": "¦movessetup_movedefine_124¦",
     "pow": 0,
-    "price": 30,
+    "price": 0,
     "targ": 1,
     "type": 4,
     "use": 0

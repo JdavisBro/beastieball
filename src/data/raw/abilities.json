@@ -120,7 +120,7 @@
     "name": "¦abilitiessetup_abilitydefine_280¦"
   },
   "defender": {
-    "desc": "¦abilitiessetup_abilitydefine_055¬0¬1.33¬1¬[sprStatus,5]¦statuseffectstuff_006¦¦",
+    "desc": "¦abilitiessetup_abilitydefine_055¬0¬¾¬1¬[sprStatus,5]¦statuseffectstuff_006¦¦",
     "id": "defender",
     "name": "¦abilitiessetup_abilitydefine_056¦"
   },
@@ -593,6 +593,11 @@
     "desc": "¦abilitiessetup_abilitydefine_164¦",
     "id": "teleport",
     "name": "¦abilitiessetup_abilitydefine_163¦"
+  },
+  "tidal": {
+    "desc": "After any [sprBoost,3]BOOST to themself or an ally: [sprIcon,1]POW[sprBoost,0]",
+    "id": "tidal",
+    "name": "Tidal"
   },
   "traitless": {
     "desc": "¦abilitiessetup_abilitydefine_168¦",

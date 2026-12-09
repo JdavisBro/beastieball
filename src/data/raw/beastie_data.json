@@ -3090,7 +3090,7 @@
           {
             "conditions": [
               {
-                "effect_type": 99,
+                "effect_type": 102,
                 "event": null,
                 "freq": -1,
                 "my_data": null,
@@ -3171,7 +3171,7 @@
     "recruit": {
       "conditions": [
         {
-          "effect_type": 99,
+          "effect_type": 102,
           "event": null,
           "freq": -1,
           "my_data": null,
@@ -3387,7 +3387,7 @@
     "recruit": {
       "conditions": [
         {
-          "effect_type": 99,
+          "effect_type": 102,
           "event": null,
           "freq": -1,
           "my_data": null,
@@ -3605,7 +3605,7 @@
     "recruit": {
       "conditions": [
         {
-          "effect_type": 99,
+          "effect_type": 102,
           "event": null,
           "freq": -1,
           "my_data": null,
@@ -5345,7 +5345,6 @@
       "lock",
       "lowattks",
       "mark",
-      "followme",
       "libero",
       "careful",
       "enemyboosts",
@@ -5358,6 +5357,7 @@
       "stress",
       "enemylowered",
       "rattle",
+      "hazeball",
       "scream"
     ],
     "attklist_randomize": -1,
@@ -7667,7 +7667,7 @@
     "recruit": {
       "conditions": [
         {
-          "effect_type": 99,
+          "effect_type": 102,
           "event": null,
           "freq": -1,
           "my_data": null,
@@ -7874,7 +7874,7 @@
     "recruit": {
       "conditions": [
         {
-          "effect_type": 99,
+          "effect_type": 102,
           "event": null,
           "freq": -1,
           "my_data": null,
@@ -8094,7 +8094,7 @@
     "recruit": {
       "conditions": [
         {
-          "effect_type": 99,
+          "effect_type": 102,
           "event": null,
           "freq": -1,
           "my_data": null,
@@ -14688,6 +14688,7 @@
       "mindpass",
       "recover",
       "stretch",
+      "curse",
       "haze",
       "whirlwind",
       "rest",
@@ -14902,6 +14903,7 @@
       "mindpass",
       "recover",
       "stretch",
+      "curse",
       "haze",
       "whirlwind",
       "rest",
@@ -15479,7 +15481,7 @@
     "recruit": {
       "conditions": [
         {
-          "effect_type": 99,
+          "effect_type": 102,
           "event": null,
           "freq": -1,
           "my_data": null,
@@ -15684,7 +15686,7 @@
     "recruit": {
       "conditions": [
         {
-          "effect_type": 99,
+          "effect_type": 102,
           "event": null,
           "freq": -1,
           "my_data": null,
@@ -15927,7 +15929,7 @@
     "recruit": {
       "conditions": [
         {
-          "effect_type": 99,
+          "effect_type": 102,
           "event": null,
           "freq": -1,
           "my_data": null,
@@ -17749,7 +17751,6 @@
       "dig",
       "allyrush",
       "recover",
-      "feint",
       "taunt",
       "curse",
       "substitute",
@@ -17890,7 +17891,7 @@
     "recruit": {
       "conditions": [
         {
-          "effect_type": 99,
+          "effect_type": 102,
           "event": null,
           "freq": -1,
           "my_data": null,
@@ -17973,7 +17974,6 @@
       "dig",
       "allyrush",
       "recover",
-      "feint",
       "taunt",
       "curse",
       "substitute",
@@ -18110,7 +18110,7 @@
     "recruit": {
       "conditions": [
         {
-          "effect_type": 99,
+          "effect_type": 102,
           "event": null,
           "freq": -1,
           "my_data": null,
@@ -18187,7 +18187,6 @@
       "dig",
       "allyrush",
       "recover",
-      "feint",
       "taunt",
       "curse",
       "substitute",
@@ -18325,7 +18324,7 @@
     "recruit": {
       "conditions": [
         {
-          "effect_type": 99,
+          "effect_type": 102,
           "event": null,
           "freq": -1,
           "my_data": null,
@@ -21606,7 +21605,7 @@
     "recruit": {
       "conditions": [
         {
-          "effect_type": 99,
+          "effect_type": 102,
           "event": null,
           "freq": -1,
           "my_data": null,
@@ -24484,7 +24483,9 @@
       "conditions": [
         {
           "effect_pow": "<0",
-          "effect_type": [0, 1, 2, 3, 4, 5, 15, 16, 74, 75, 76, 77, 78, 79],
+          "effect_type": [
+            0, 1, 2, 3, 4, 5, 15, 16, 74, 75, 76, 77, 78, 79, 99, 100, 101
+          ],
           "event": null,
           "freq": -1,
           "my_data": null,

@@ -1,6 +1,6 @@
 [
   {
-    "collision_scene": { "toString": { "length": 0 } },
+    "collision_scene": {},
     "events": [
       {
         "alt_complete_flag": -1,
@@ -9,7 +9,7 @@
         "dest_level": "hometown",
         "dest_object": "@ref object(objRiley)",
         "id": "rpg1",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [0] },
         "rankup": true
@@ -21,7 +21,7 @@
         "dest_level": "hometown",
         "dest_object": "@ref object(objReserveplaque)",
         "id": "match",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [0] },
         "rankup": false
@@ -33,7 +33,7 @@
         "dest_level": "hometown",
         "dest_object": "@ref object(objRiley)",
         "id": "rpg2",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [0] },
         "rankup": false
@@ -60,7 +60,7 @@
         "dest_level": "reserve_west",
         "dest_object": "@ref object(objRiley)",
         "id": "reserve",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": {
           "field": {
@@ -81,7 +81,7 @@
         "dest_level": "hometown",
         "dest_object": "@ref object(objRiley)",
         "id": "rpg3",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [4] },
         "rankup": true
@@ -99,7 +99,7 @@
         "dest_level": "hometown",
         "dest_object": "@ref object(objBallcenter)",
         "id": "mask",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": {
           "field": {
@@ -126,7 +126,7 @@
         "dest_level": "",
         "dest_object": -1,
         "id": "mtn",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": {
           "field": {
@@ -147,7 +147,7 @@
         "dest_level": "mountain_9",
         "dest_object": "@ref object(objMask)",
         "id": "rematch",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [4] },
         "rankup": false
@@ -171,14 +171,14 @@
       "freeball",
       "catwalk"
     ],
-    "same_screen_scene": { "toString": { "length": 0 } },
+    "same_screen_scene": {},
     "spr": "sprRiley",
-    "teach_scene": { "toString": { "length": 0 } },
-    "tired_scene": { "toString": { "length": 0 } },
-    "unavailable_func": { "toString": { "length": 0 } }
+    "teach_scene": {},
+    "tired_scene": {},
+    "unavailable_func": {}
   },
   {
-    "collision_scene": { "toString": { "length": 0 } },
+    "collision_scene": {},
     "events": [
       {
         "alt_complete_flag": -1,
@@ -187,7 +187,7 @@
         "dest_level": "reserve_west",
         "dest_object": "@ref object(objResearcher)",
         "id": "reserve",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [0] },
         "rankup": false
@@ -199,7 +199,7 @@
         "dest_level": "hometown_south_path",
         "dest_object": "@ref object(objResearcher)",
         "id": "hungry",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": "hometown_south_path", "type": [3] },
         "rankup": true
@@ -211,7 +211,7 @@
         "dest_level": "jasper_cave_2",
         "dest_object": "@ref object(objResearcher)",
         "id": "mine",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": "jasper_cave_2", "type": [3] },
         "rankup": false
@@ -223,7 +223,7 @@
         "dest_level": "sunken_stadium",
         "dest_object": "@ref object(objResearcher)",
         "id": "sunken",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": "sunken_stadium", "type": [3] },
         "rankup": false
@@ -235,7 +235,7 @@
         "dest_level": "cityhill",
         "dest_object": "@ref object(objResearcher)",
         "id": "park",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": "city_neighborhood", "type": [3] },
         "rankup": false
@@ -253,7 +253,7 @@
         "dest_level": "dogpark",
         "dest_object": "@ref object(objResearcher)",
         "id": "dog",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": {
           "field": {
@@ -274,7 +274,7 @@
         "dest_level": "dogpark",
         "dest_object": "@ref object(objResearcher)",
         "id": "match",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": {
           "field": {
@@ -295,7 +295,7 @@
         "dest_level": "dogpark",
         "dest_object": "@ref object(objResearcher)",
         "id": "rematch",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [4] },
         "rankup": false
@@ -308,14 +308,14 @@
     "name": "¦socialssetup_classsocial_002¦",
     "object": "@ref object(objResearcher)",
     "plays": ["_FIREUP", "_TRACK"],
-    "same_screen_scene": { "toString": { "length": 0 } },
+    "same_screen_scene": {},
     "spr": "sprResearcher",
-    "teach_scene": { "toString": { "length": 0 } },
-    "tired_scene": { "toString": { "length": 0 } },
-    "unavailable_func": { "toString": { "length": 0 } }
+    "teach_scene": {},
+    "tired_scene": {},
+    "unavailable_func": {}
   },
   {
-    "collision_scene": { "toString": { "length": 0 } },
+    "collision_scene": {},
     "events": [
       {
         "alt_complete_flag": {
@@ -330,7 +330,7 @@
         "dest_level": "",
         "dest_object": -1,
         "id": "default",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [0] },
         "rankup": false
@@ -342,7 +342,7 @@
         "dest_level": "beryl",
         "dest_object": "@ref object(objRiven)",
         "id": "bench",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [0] },
         "rankup": true
@@ -354,7 +354,7 @@
         "dest_level": "beach_cliff1",
         "dest_object": "@ref object(objRiven)",
         "id": "beach",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": "rockybeach", "type": [3, 4] },
         "rankup": false
@@ -372,7 +372,7 @@
         "dest_level": "mainstreet",
         "dest_object": "@ref object(objRiven)",
         "id": "city",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": "central_station", "type": [3, 4] },
         "rankup": false
@@ -384,7 +384,7 @@
         "dest_level": "beryl",
         "dest_object": "@ref object(objRiven)",
         "id": "sequel",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [4] },
         "rankup": true
@@ -396,7 +396,7 @@
         "dest_level": "pirate",
         "dest_object": "@ref object(objRiven)",
         "id": "final",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": "pirate", "type": [3, 4] },
         "rankup": false
@@ -408,7 +408,7 @@
         "dest_level": "beryl",
         "dest_object": "@ref object(objBallcenter)",
         "id": "rematch",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [4] },
         "rankup": false
@@ -432,14 +432,14 @@
       "moon",
       "telekinesis"
     ],
-    "same_screen_scene": { "toString": { "length": 0 } },
+    "same_screen_scene": {},
     "spr": "sprRiven",
-    "teach_scene": { "toString": { "length": 0 } },
-    "tired_scene": { "toString": { "length": 0 } },
-    "unavailable_func": { "toString": { "length": 0 } }
+    "teach_scene": {},
+    "tired_scene": {},
+    "unavailable_func": {}
   },
   {
-    "collision_scene": { "toString": { "length": 0 } },
+    "collision_scene": {},
     "events": [
       {
         "alt_complete_flag": -1,
@@ -448,7 +448,7 @@
         "dest_level": "",
         "dest_object": -1,
         "id": "apology",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [0] },
         "rankup": false
@@ -460,7 +460,7 @@
         "dest_level": "pirate",
         "dest_object": "@ref object(objLogan)",
         "id": "pest",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [0, 4] },
         "rankup": true
@@ -472,7 +472,7 @@
         "dest_level": "central_station",
         "dest_object": "@ref object(objMall)",
         "id": "shop",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": "central_station", "type": [3, 4] },
         "rankup": false
@@ -484,7 +484,7 @@
         "dest_level": "pirate",
         "dest_object": "@ref object(objLogan)",
         "id": "rehearse",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [4] },
         "rankup": false
@@ -496,7 +496,7 @@
         "dest_level": "park_edge",
         "dest_object": "@ref object(objPirate)",
         "id": "retire",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [4] },
         "rankup": true
@@ -508,7 +508,7 @@
         "dest_level": "pirate",
         "dest_object": "@ref object(objLogan)",
         "id": "final",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [4] },
         "rankup": false
@@ -532,14 +532,14 @@
       "healbell",
       "vigor"
     ],
-    "same_screen_scene": { "toString": { "length": 0 } },
+    "same_screen_scene": {},
     "spr": "sprCaptain",
-    "teach_scene": { "toString": { "length": 0 } },
-    "tired_scene": { "toString": { "length": 0 } },
-    "unavailable_func": { "toString": { "length": 0 } }
+    "teach_scene": {},
+    "tired_scene": {},
+    "unavailable_func": {}
   },
   {
-    "collision_scene": { "toString": { "length": 0 } },
+    "collision_scene": {},
     "events": [
       {
         "alt_complete_flag": {
@@ -554,7 +554,7 @@
         "dest_level": "",
         "dest_object": -1,
         "id": "default",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [0] },
         "rankup": false
@@ -566,7 +566,7 @@
         "dest_level": "hometown_north_path",
         "dest_object": "@ref object(objKaz)",
         "id": "volley",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [0] },
         "rankup": true
@@ -578,7 +578,7 @@
         "dest_level": "sphinx",
         "dest_object": "@ref object(objKaz)",
         "id": "celia",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": {
           "field": {
@@ -599,7 +599,7 @@
         "dest_level": "academy",
         "dest_object": "@ref object(objKaz)",
         "id": "woods",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": "academy", "type": [3, 4] },
         "rankup": false
@@ -611,7 +611,7 @@
         "dest_level": "hometown_north_path",
         "dest_object": "@ref object(objKaz)",
         "id": "cry",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [0, 4] },
         "rankup": true
@@ -623,7 +623,7 @@
         "dest_level": "academy",
         "dest_object": "@ref object(objAcademymarker)",
         "id": "academy",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": {
           "field": {
@@ -644,7 +644,7 @@
         "dest_level": "jasper",
         "dest_object": "@ref object(objBallcenter)",
         "id": "rematch",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [4] },
         "rankup": false
@@ -668,14 +668,14 @@
       "bellydrum",
       "overheat"
     ],
-    "same_screen_scene": { "toString": { "length": 0 } },
+    "same_screen_scene": {},
     "spr": "sprKaz",
-    "teach_scene": { "toString": { "length": 0 } },
-    "tired_scene": { "toString": { "length": 0 } },
-    "unavailable_func": { "toString": { "length": 0 } }
+    "teach_scene": {},
+    "tired_scene": {},
+    "unavailable_func": {}
   },
   {
-    "collision_scene": { "toString": { "length": 0 } },
+    "collision_scene": {},
     "events": [
       {
         "alt_complete_flag": {
@@ -690,7 +690,7 @@
         "dest_level": "",
         "dest_object": -1,
         "id": "default",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [0] },
         "rankup": false
@@ -702,7 +702,7 @@
         "dest_level": "chartreuse",
         "dest_object": "@ref object(objClub)",
         "id": "club1",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [0] },
         "rankup": true
@@ -714,7 +714,7 @@
         "dest_level": "chartreuse",
         "dest_object": "@ref object(objClub)",
         "id": "club2",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [0] },
         "rankup": false
@@ -726,7 +726,7 @@
         "dest_level": "chartreuse",
         "dest_object": "@ref object(objCeleb)",
         "id": "sunset",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [0] },
         "rankup": false
@@ -738,7 +738,7 @@
         "dest_level": "chartreuse",
         "dest_object": "@ref object(objBallcenter)",
         "id": "rematch1",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [4] },
         "rankup": true
@@ -750,7 +750,7 @@
         "dest_level": "cliffs_railroad",
         "dest_object": "@ref object(objCeleb)",
         "id": "travel",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [4] },
         "rankup": false
@@ -762,7 +762,7 @@
         "dest_level": "chartreuse",
         "dest_object": "@ref object(objBallcenter)",
         "id": "rematch",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [4] },
         "rankup": false
@@ -786,14 +786,14 @@
       "swordsdance",
       "superpower"
     ],
-    "same_screen_scene": { "toString": { "length": 0 } },
+    "same_screen_scene": {},
     "spr": "sprCeleb",
-    "teach_scene": { "toString": { "length": 0 } },
-    "tired_scene": { "toString": { "length": 0 } },
-    "unavailable_func": { "toString": { "length": 0 } }
+    "teach_scene": {},
+    "tired_scene": {},
+    "unavailable_func": {}
   },
   {
-    "collision_scene": { "toString": { "length": 0 } },
+    "collision_scene": {},
     "events": [
       {
         "alt_complete_flag": {
@@ -808,7 +808,7 @@
         "dest_level": "",
         "dest_object": -1,
         "id": "default",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [0] },
         "rankup": false
@@ -820,7 +820,7 @@
         "dest_level": "jasper",
         "dest_object": "@ref object(objDiner)",
         "id": "diner2",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": {
           "field": {
@@ -841,7 +841,7 @@
         "dest_level": "jasper",
         "dest_object": "@ref object(objDiner)",
         "id": "diner",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": "jasper", "type": [3] },
         "rankup": true
@@ -853,7 +853,7 @@
         "dest_level": "rubberfarm",
         "dest_object": "@ref object(objScience)",
         "id": "rubber",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": "rubberfarm", "type": [3] },
         "rankup": false
@@ -871,7 +871,7 @@
         "dest_level": "park_edge",
         "dest_object": "@ref object(objScience)",
         "id": "park",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": "park_south_end", "type": [3, 4] },
         "rankup": false
@@ -883,7 +883,7 @@
         "dest_level": "sphinx",
         "dest_object": "@ref object(objAcademymarker)",
         "id": "vacation",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": {
           "field": {
@@ -904,7 +904,7 @@
         "dest_level": "sphinx",
         "dest_object": "@ref object(objAcademymarker)",
         "id": "rematch",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [4] },
         "rankup": false
@@ -928,14 +928,14 @@
       "construct",
       "tool"
     ],
-    "same_screen_scene": { "toString": { "length": 0 } },
+    "same_screen_scene": {},
     "spr": "sprScienceboss",
-    "teach_scene": { "toString": { "length": 0 } },
-    "tired_scene": { "toString": { "length": 0 } },
-    "unavailable_func": { "toString": { "length": 0 } }
+    "teach_scene": {},
+    "tired_scene": {},
+    "unavailable_func": {}
   },
   {
-    "collision_scene": { "toString": { "length": 0 } },
+    "collision_scene": {},
     "events": [
       {
         "alt_complete_flag": -1,
@@ -944,7 +944,7 @@
         "dest_level": "",
         "dest_object": -1,
         "id": "apology",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [0] },
         "rankup": false
@@ -956,7 +956,7 @@
         "dest_level": "academy",
         "dest_object": "@ref object(objHeadmaster)",
         "id": "puzzle1",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [0] },
         "rankup": true
@@ -968,7 +968,7 @@
         "dest_level": "academy",
         "dest_object": "@ref object(objHeadmaster)",
         "id": "puzzle2",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [0] },
         "rankup": false
@@ -980,7 +980,7 @@
         "dest_level": "academy",
         "dest_object": "@ref object(objHeadmaster)",
         "id": "puzzle3",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [0] },
         "rankup": false
@@ -992,7 +992,7 @@
         "dest_level": "academy",
         "dest_object": "@ref object(objHeadmaster)",
         "id": "puzzle4",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [0] },
         "rankup": true
@@ -1004,7 +1004,7 @@
         "dest_level": "forest_lake",
         "dest_object": "@ref object(objHeadmaster)",
         "id": "final",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": {
           "field": [
@@ -1034,7 +1034,7 @@
         "dest_level": "academy",
         "dest_object": "@ref object(objAcademymarker)",
         "id": "rematch",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [4] },
         "rankup": false
@@ -1058,14 +1058,14 @@
       "dump",
       "cut"
     ],
-    "same_screen_scene": { "toString": { "length": 0 } },
+    "same_screen_scene": {},
     "spr": "sprHeadmaster",
-    "teach_scene": { "toString": { "length": 0 } },
-    "tired_scene": { "toString": { "length": 0 } },
-    "unavailable_func": { "toString": { "length": 0 } }
+    "teach_scene": {},
+    "tired_scene": {},
+    "unavailable_func": {}
   },
   {
-    "collision_scene": { "toString": { "length": 0 } },
+    "collision_scene": {},
     "events": [
       {
         "alt_complete_flag": {
@@ -1080,7 +1080,7 @@
         "dest_level": "",
         "dest_object": -1,
         "id": "default",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [0] },
         "rankup": false
@@ -1092,7 +1092,7 @@
         "dest_level": "city_market",
         "dest_object": "@ref object(objZipstation)",
         "id": "stream1",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [0] },
         "rankup": true
@@ -1104,7 +1104,7 @@
         "dest_level": "central_station",
         "dest_object": "@ref object(objMall)",
         "id": "mall",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [0] },
         "rankup": false
@@ -1116,7 +1116,7 @@
         "dest_level": "city_market",
         "dest_object": "@ref object(objStreamer)",
         "id": "meme",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [0] },
         "rankup": false
@@ -1128,7 +1128,7 @@
         "dest_level": "academy",
         "dest_object": "@ref object(objStreamer)",
         "id": "academy",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": {
           "field": {
@@ -1149,7 +1149,7 @@
         "dest_level": "city_market",
         "dest_object": "@ref object(objZipstation)",
         "id": "music",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [4] },
         "rankup": false
@@ -1161,7 +1161,7 @@
         "dest_level": "city_market",
         "dest_object": "@ref object(objBallcenter)",
         "id": "rematch",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [4] },
         "rankup": false
@@ -1185,14 +1185,14 @@
       "distraction",
       "noisytag"
     ],
-    "same_screen_scene": { "toString": { "length": 0 } },
+    "same_screen_scene": {},
     "spr": "sprStreamer",
-    "teach_scene": { "toString": { "length": 0 } },
-    "tired_scene": { "toString": { "length": 0 } },
-    "unavailable_func": { "toString": { "length": 0 } }
+    "teach_scene": {},
+    "tired_scene": {},
+    "unavailable_func": {}
   },
   {
-    "collision_scene": { "toString": { "length": 0 } },
+    "collision_scene": {},
     "events": [
       {
         "alt_complete_flag": {
@@ -1207,7 +1207,7 @@
         "dest_level": "",
         "dest_object": -1,
         "id": "default",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [0] },
         "rankup": false
@@ -1219,7 +1219,7 @@
         "dest_level": "city_neighborhood",
         "dest_object": "@ref object(objWarrior)",
         "id": "gym",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [0] },
         "rankup": true
@@ -1231,7 +1231,7 @@
         "dest_level": "city_neighborhood",
         "dest_object": "@ref object(objBallcenter)",
         "id": "puzzle",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [0] },
         "rankup": false
@@ -1243,7 +1243,7 @@
         "dest_level": "city_neighborhood",
         "dest_object": "@ref object(objBallcenter)",
         "id": "swap",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [0] },
         "rankup": true
@@ -1255,7 +1255,7 @@
         "dest_level": "rockybeach",
         "dest_object": "@ref object(objWarrior)",
         "id": "park",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": {
           "field": [
@@ -1285,7 +1285,7 @@
         "dest_level": "city_neighborhood",
         "dest_object": "@ref object(objBallcenter)",
         "id": "marlin",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": {
           "field": {
@@ -1306,7 +1306,7 @@
         "dest_level": "city_neighborhood",
         "dest_object": "@ref object(objBallcenter)",
         "id": "rematch",
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [4] },
         "rankup": false
@@ -1330,14 +1330,14 @@
       "haze",
       "hyperbeam"
     ],
-    "same_screen_scene": { "toString": { "length": 0 } },
+    "same_screen_scene": {},
     "spr": "sprFighter",
-    "teach_scene": { "toString": { "length": 0 } },
-    "tired_scene": { "toString": { "length": 0 } },
-    "unavailable_func": { "toString": { "length": 0 } }
+    "teach_scene": {},
+    "tired_scene": {},
+    "unavailable_func": {}
   },
   {
-    "collision_scene": { "toString": { "length": 0 } },
+    "collision_scene": {},
     "events": [
       {
         "alt_complete_flag": -1,
@@ -1346,7 +1346,7 @@
         "dest_level": "",
         "dest_object": -1,
         "id": { "field": 0, "type": [1] },
-        "invite_scene": { "toString": { "length": 0 } },
+        "invite_scene": {},
         "parent": null,
         "prereq": { "field": 0, "type": [1] },
         "rankup": false
@@ -1370,10 +1370,10 @@
       "wornattack",
       "3actions"
     ],
-    "same_screen_scene": { "toString": { "length": 0 } },
+    "same_screen_scene": {},
     "spr": "sprValerie",
-    "teach_scene": { "toString": { "length": 0 } },
-    "tired_scene": { "toString": { "length": 0 } },
-    "unavailable_func": { "toString": { "length": 0 } }
+    "teach_scene": {},
+    "tired_scene": {},
+    "unavailable_func": {}
   }
 ]

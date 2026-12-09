@@ -104,8 +104,7 @@ export function encounterToTeamBeastie(
       ? ibisIndex
       : beastieData.id != "crab" && beastieData.spr_alt.length
         ? Math.floor(
-            Math.sqrt(randomizer.random() ^ 2) *
-              (beastieData.spr_alt.length + 1),
+            Math.pow(randomizer.random(), 2) * (beastieData.spr_alt.length + 1),
           )
         : 0;
 

@@ -1661,6 +1661,7 @@
       "myheartpass",
       "fieldclear",
       "sweep",
+      "sidespin",
       "passattack",
       "startermind",
       "dig",
@@ -1922,6 +1923,7 @@
       "myheartpass",
       "fieldclear",
       "sweep",
+      "sidespin",
       "passattack",
       "startermind",
       "dig"
@@ -2144,6 +2146,7 @@
       "myheartpass",
       "fieldclear",
       "sweep",
+      "sidespin",
       "passattack",
       "startermind",
       "dig"
@@ -4355,8 +4358,8 @@
     "ability_hidden": false,
     "allowedInPromo": true,
     "anim_progress": 100,
-    "animator": 0,
-    "assymetric": false,
+    "animator": 11,
+    "assymetric": true,
     "attklist": [
       "starterbody",
       "sensihit",
@@ -4535,7 +4538,7 @@
     "name": "¦beastiesetup_name_065¦",
     "number": 66,
     "order": 65,
-    "palettes": 1,
+    "palettes": 2,
     "prev_ids": ["crabaret"],
     "recruit": {
       "conditions": [
@@ -4614,7 +4617,7 @@
     "ability_hidden": false,
     "allowedInPromo": true,
     "anim_progress": 100,
-    "animator": 0,
+    "animator": 14,
     "assymetric": false,
     "attklist": [
       "lockon",
@@ -5346,7 +5349,6 @@
       "lowattks",
       "mark",
       "libero",
-      "careful",
       "enemyboosts",
       "shieldbreaker",
       "minddown",
@@ -5358,6 +5360,7 @@
       "enemylowered",
       "rattle",
       "hazeball",
+      "snipe",
       "scream"
     ],
     "attklist_randomize": -1,
@@ -7587,8 +7590,8 @@
     "combos": [
       [15, 2, 1, 50, 0, 1],
       [1, 1, 1, 4, 1, 1],
-      [44, 2, 6, 1, 2, 1],
-      [44, 2, 6]
+      [44, 2, 5, 1, 2, 1],
+      [44, 2, 5]
     ],
     "desc": "¦beastiesetup_desc_010¦",
     "designer": [1, 4],
@@ -7794,8 +7797,8 @@
     "combos": [
       [15, 2, 1, 50, 0, 1],
       [1, 1, 1, 4, 1, 1],
-      [44, 2, 6, 1, 2, 1],
-      [44, 2, 6]
+      [44, 2, 5, 1, 2, 1],
+      [44, 2, 5]
     ],
     "desc": "¦beastiesetup_desc_008¦",
     "designer": [1, 4],
@@ -8012,8 +8015,8 @@
     "combos": [
       [15, 2, 1, 50, 0, 1],
       [1, 1, 1, 4, 1, 1],
-      [44, 2, 6, 1, 2, 1],
-      [44, 2, 6]
+      [44, 2, 5, 1, 2, 1],
+      [44, 2, 5]
     ],
     "desc": "¦beastiesetup_desc_009¦",
     "designer": [1, 4],
@@ -12469,7 +12472,7 @@
   },
   "millipede": {
     "ability": ["watcher", "breaker"],
-    "ability_hidden": false,
+    "ability_hidden": true,
     "allowedInPromo": true,
     "anim_progress": 100,
     "animator": 14,
@@ -12680,7 +12683,7 @@
   },
   "millipede1": {
     "ability": ["watcher", "breaker"],
-    "ability_hidden": false,
+    "ability_hidden": true,
     "allowedInPromo": true,
     "anim_progress": 100,
     "animator": 11,
@@ -13804,7 +13807,7 @@
     "ability_hidden": false,
     "allowedInPromo": true,
     "anim_progress": 100,
-    "animator": 0,
+    "animator": 14,
     "assymetric": false,
     "attklist": [
       "poisonhit",
@@ -14667,7 +14670,7 @@
     "ability_hidden": false,
     "allowedInPromo": true,
     "anim_progress": 100,
-    "animator": 0,
+    "animator": 9,
     "assymetric": false,
     "attklist": [
       "startermind",
@@ -22583,7 +22586,7 @@
     "ability_hidden": true,
     "allowedInPromo": true,
     "anim_progress": 100,
-    "animator": 0,
+    "animator": 9,
     "assymetric": false,
     "attklist": [
       "starterbody",
@@ -23438,7 +23441,7 @@
     "combos": [
       [16, 2, 1, 50, 0, 1],
       [8, 1, 0.3],
-      [44, 2, 6, 16, 2, 1],
+      [44, 2, 5, 16, 2, 1],
       [19, 2, 1, 12, 2, 2]
     ],
     "desc": "¦beastiesetup_desc_057¦",
@@ -23681,7 +23684,7 @@
     "combos": [
       [16, 2, 1, 50, 0, 1],
       [8, 1, 0.3],
-      [44, 2, 6, 16, 2, 1],
+      [44, 2, 5, 16, 2, 1],
       [19, 2, 1, 12, 2, 2]
     ],
     "desc": "¦beastiesetup_desc_055¦",
@@ -23924,7 +23927,7 @@
     "combos": [
       [16, 2, 1, 50, 0, 1],
       [8, 1, 0.3],
-      [44, 2, 6, 16, 2, 1],
+      [44, 2, 5, 16, 2, 1],
       [19, 2, 1, 12, 2, 2]
     ],
     "desc": "¦beastiesetup_desc_056¦",

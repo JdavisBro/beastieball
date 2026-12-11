@@ -30,7 +30,7 @@
     "name": "¦abilitiessetup_abilitydefine_087¦"
   },
   "allyheal": {
-    "desc": "¦abilitiessetup_abilitydefine_041¬0¬6¦",
+    "desc": "¦abilitiessetup_abilitydefine_041¬0¬10¦",
     "id": "allyheal",
     "name": "¦abilitiessetup_abilitydefine_042¦"
   },
@@ -80,7 +80,7 @@
     "name": "¦abilitiessetup_abilitydefine_016¦"
   },
   "chip": {
-    "desc": "¦abilitiessetup_abilitydefine_314¬0¬8¦",
+    "desc": "¦abilitiessetup_abilitydefine_314¬0¬12¦",
     "id": "chip",
     "name": "¦abilitiessetup_abilitydefine_313¦"
   },
@@ -95,7 +95,7 @@
     "name": "¦abilitiessetup_abilitydefine_176¦"
   },
   "crowdheal": {
-    "desc": "¦abilitiessetup_abilitydefine_211¬0¬¦fieldeffectstuff_001¦¬1¬6¦",
+    "desc": "¦abilitiessetup_abilitydefine_211¬0¬¦fieldeffectstuff_001¦¬1¬7¦",
     "id": "crowdheal",
     "name": "¦abilitiessetup_abilitydefine_212¦"
   },
@@ -120,7 +120,7 @@
     "name": "¦abilitiessetup_abilitydefine_280¦"
   },
   "defender": {
-    "desc": "¦abilitiessetup_abilitydefine_055¬0¬¾¬1¬[sprStatus,5]¦statuseffectstuff_006¦¦",
+    "desc": "¦abilitiessetup_abilitydefine_055¬1¬[sprStatus,5]¦statuseffectstuff_006¦¬0¬¾¦",
     "id": "defender",
     "name": "¦abilitiessetup_abilitydefine_056¦"
   },
@@ -265,7 +265,7 @@
     "name": "¦abilitiessetup_abilitydefine_070¦"
   },
   "lifeorb": {
-    "desc": "¦abilitiessetup_abilitydefine_039¬0¬1.2¬2¬+1¬3¬[sprStatus,6]¦statuseffectstuff_007¦¦",
+    "desc": "¦abilitiessetup_abilitydefine_039¬0¬1.2¬1¬10¬3¬[sprStatus,6]¦statuseffectstuff_007¦¦",
     "id": "lifeorb",
     "name": "¦abilitiessetup_abilitydefine_040¦"
   },
@@ -595,9 +595,9 @@
     "name": "¦abilitiessetup_abilitydefine_163¦"
   },
   "tidal": {
-    "desc": "After any [sprBoost,3]BOOST to themself or an ally: [sprIcon,1]POW[sprBoost,0]",
+    "desc": "¦abilitiessetup_abilitydefine_318¬0¬0¦",
     "id": "tidal",
-    "name": "Tidal"
+    "name": "¦abilitiessetup_abilitydefine_319¦"
   },
   "traitless": {
     "desc": "¦abilitiessetup_abilitydefine_168¦",

@@ -1087,5 +1087,7 @@
   "_map_Howling Bluffs": "ワウワウ絶壁",
   "_map_Whisper Peak": "ヒソヒソ峠",
   "movedefine_060": "nearest opponent and self",
-  "_map_Rest House": "Rest House"
+  "_map_Rest House": "Rest House",
+  "abilitiessetup_abilitydefine_318": "After any [sprBoost,3]BOOST to themself or an ally: [sprIcon,1]POW[sprBoost,{0}]",
+  "abilitiessetup_abilitydefine_319": "Tidal"
 }

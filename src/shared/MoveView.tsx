@@ -146,7 +146,7 @@ function getEffectString(
     case MoveEffectType.SpiritDefChange:
     case MoveEffectType.MindDefChange:
       return L("movedefine_descadd_024", { // {0}DEF{1} to {target}.
-        "0": `[sprIcon,${effect.eff - 3}]`,
+        "0": `[sprIcon,${effect.eff - MoveEffectType.BodyDefChange}]`,
         "1": boost,
         ...target_placeholders,
       });
@@ -154,7 +154,7 @@ function getEffectString(
     case MoveEffectType.SpiritPowDefChange:
     case MoveEffectType.MindPowDefChange:
       return L("movedefine_descadd_124", { // {0}POW{0}DEF{1} to {target}.
-        "0": `[sprIcon,${effect.eff - 3}]`,
+        "0": `[sprIcon,${effect.eff - MoveEffectType.BodyPowDefChange}]`,
         "1": boost,
         ...target_placeholders,
       });
@@ -162,8 +162,8 @@ function getEffectString(
     case MoveEffectType.BodyMindPowChange:
     case MoveEffectType.SpiritMindPowChange:
       return L("movedefine_descadd_089", { // {0}{2}POW{1} to {target}.
-        "0": `[sprIcon,${effect.eff == 76 ? "1" : "0"}]`,
-        "2": `[sprIcon,${effect.eff == 74 ? "1" : "2"}]`,
+        "0": `[sprIcon,${effect.eff == MoveEffectType.SpiritMindPowChange ? "1" : "0"}]`,
+        "2": `[sprIcon,${effect.eff == MoveEffectType.BodySpiritPowChange ? "1" : "2"}]`,
         "1": boost,
         ...target_placeholders,
       });
@@ -171,8 +171,8 @@ function getEffectString(
     case MoveEffectType.BodyMindDefChange:
     case MoveEffectType.SpiritMindDefChange:
       return L("movedefine_descadd_090", { // {0}{2}DEF{1} to {target}.
-        "0": `[sprIcon,${effect.eff == 79 ? "1" : "0"}]`,
-        "2": `[sprIcon,${effect.eff == 77 ? "1" : "2"}]`,
+        "0": `[sprIcon,${effect.eff == MoveEffectType.SpiritMindDefChange ? "1" : "0"}]`,
+        "2": `[sprIcon,${effect.eff == MoveEffectType.BodySpiritDefChange ? "1" : "2"}]`,
         "1": boost,
         ...target_placeholders,
       });

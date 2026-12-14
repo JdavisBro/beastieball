@@ -158,6 +158,24 @@ function getEffectString(
         "1": boost,
         ...target_placeholders,
       });
+    case MoveEffectType.BodySpiritPowChange:
+    case MoveEffectType.BodyMindPowChange:
+    case MoveEffectType.SpiritMindPowChange:
+      return L("movedefine_descadd_089", { // {0}{2}POW{1} to {target}.
+        "0": `[sprIcon,${effect.eff == 76 ? "1" : "0"}]`,
+        "2": `[sprIcon,${effect.eff == 74 ? "1" : "2"}]`,
+        "1": boost,
+        ...target_placeholders,
+      });
+    case MoveEffectType.BodySpiritDefChange:
+    case MoveEffectType.BodyMindDefChange:
+    case MoveEffectType.SpiritMindDefChange:
+      return L("movedefine_descadd_090", { // {0}{2}DEF{1} to {target}.
+        "0": `[sprIcon,${effect.eff == 79 ? "1" : "0"}]`,
+        "2": `[sprIcon,${effect.eff == 77 ? "1" : "2"}]`,
+        "1": boost,
+        ...target_placeholders,
+      });
     case MoveEffectType.FeelNervous:
     case MoveEffectType.FeelNervousBeforeHit:
     case MoveEffectType.FeelAngry:
@@ -535,25 +553,6 @@ function getEffectString(
       return L("movedefine_descadd_091"); // If ball is hittable: 
     case MoveEffectType.NoRedirect:
       return L("movedefine_descadd_096"); // Always goes where it's targeted.
-
-    case MoveEffectType.BodySpiritPowChange:
-    case MoveEffectType.BodyMindPowChange:
-    case MoveEffectType.SpiritMindPowChange:
-      return L("movedefine_descadd_089", { // {0}{2}POW{1} to {target}.
-        "0": `[sprIcon,${effect.eff == 76 ? "1" : "0"}]`,
-        "2": `[sprIcon,${effect.eff == 74 ? "1" : "2"}]`,
-        "1": boost,
-        ...target_placeholders,
-      });
-    case MoveEffectType.BodySpiritDefChange:
-    case MoveEffectType.BodyMindDefChange:
-    case MoveEffectType.SpiritMindDefChange:
-      return L("movedefine_descadd_090", { // {0}{2}DEF{1} to {target}.
-        "0": `[sprIcon,${effect.eff == 79 ? "1" : "0"}]`,
-        "2": `[sprIcon,${effect.eff == 77 ? "1" : "2"}]`,
-        "1": boost,
-        ...target_placeholders,
-      });
     case MoveEffectType.TraitGive:
       return L("movedefine_descadd_098", { ...target_placeholders }); // Changes {target} trait to user's trait.
     case MoveEffectType.MaxStaminaChange:

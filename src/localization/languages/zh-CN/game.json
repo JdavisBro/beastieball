@@ -1089,5 +1089,6 @@
   "movedefine_060": "最近的对手和自身",
   "_map_Rest House": "休息屋",
   "abilitiessetup_abilitydefine_318": "任意[sprBoost,3]属性效果施加到自身或队友后，[sprIcon,1]威力[sprBoost,{0}]",
-  "abilitiessetup_abilitydefine_319": "潮汐"
+  "abilitiessetup_abilitydefine_319": "潮汐",
+  "movedefine_descadd_124": "对{target}{0}威力{0}防御{1}。"
 }

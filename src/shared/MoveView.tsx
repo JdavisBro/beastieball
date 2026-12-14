@@ -150,6 +150,14 @@ function getEffectString(
         "1": boost,
         ...target_placeholders,
       });
+    case MoveEffectType.BodyPowDefChange:
+    case MoveEffectType.SpiritPowDefChange:
+    case MoveEffectType.MindPowDefChange:
+      return L("movedefine_descadd_124", { // {0}POW{0}DEF{1} to {target}.
+        "0": `[sprIcon,${effect.eff - 3}]`,
+        "1": boost,
+        ...target_placeholders,
+      });
     case MoveEffectType.FeelNervous:
     case MoveEffectType.FeelNervousBeforeHit:
     case MoveEffectType.FeelAngry:

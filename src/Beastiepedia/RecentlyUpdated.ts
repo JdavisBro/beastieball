@@ -13,12 +13,11 @@ export const BEASTIE_STUFF_RECENTLY_UPDATED: string[] = [
 ];
 
 export const BEASITE_SPRITES_RECENTLY_UPDATED: string[] = [
-  "jellyfish2",
-  "crab",
-  "mudskipper",
-  "croc",
-  "psychic",
-  "bat",
-  "swift",
-  "olm",
+  "olm1",
+  "monkey",
+  "wizard",
+  "fox1",
+  "snowspirit",
+  "beluga",
+  "yeti",
 ];

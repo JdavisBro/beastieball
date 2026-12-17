@@ -10,6 +10,8 @@ type BarProps = {
   verticalPos?: number;
 };
 
+const STAT_MAX = 130;
+
 function StatBar(props: BarProps): React.ReactElement {
   return (
     <div
@@ -23,7 +25,7 @@ function StatBar(props: BarProps): React.ReactElement {
       <div
         className={props.right ? styles.barright : styles.bar}
         style={{
-          width: `${(props.value / 125) * 100}%`, // I think 125 is max stats
+          width: `${(props.value / STAT_MAX) * 100}%`,
           backgroundColor: props.color ?? "none",
         }}
       ></div>

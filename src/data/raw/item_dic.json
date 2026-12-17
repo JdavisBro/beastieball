@@ -1,4 +1,14 @@
 {
+  "berries": {
+    "desc": "¦itemsinit_itemdefine_137¦",
+    "eff": [0, 1, 1],
+    "id": "berries",
+    "img": 51,
+    "name": "¦itemsinit_itemdefine_136¦",
+    "points": 1,
+    "type": 0,
+    "value": 3
+  },
   "boatlicense": {
     "desc": "¦itemsinit_itemdefine_101¦",
     "eff": [7, 0, 0],

@@ -1351,6 +1351,53 @@
     "level_min": 33,
     "total": 90
   },
+  "meadow_secret": {
+    "group": [
+      {
+        "freq": 15,
+        "lvlA": 50,
+        "lvlB": 53,
+        "percent": 0.125,
+        "specie": "shy",
+        "variant": 0.1
+      },
+      {
+        "freq": 15,
+        "lvlA": 50,
+        "lvlB": 53,
+        "percent": 0.125,
+        "specie": "monkey",
+        "variant": 0.1
+      },
+      {
+        "freq": 15,
+        "lvlA": 50,
+        "lvlB": 53,
+        "percent": 0.125,
+        "specie": "okapi",
+        "variant": 0.1
+      },
+      {
+        "freq": 60,
+        "lvlA": 37,
+        "lvlB": 39,
+        "percent": 0.5,
+        "specie": "spirit1",
+        "variant": 0.5
+      },
+      {
+        "freq": 15,
+        "lvlA": 50,
+        "lvlB": 53,
+        "percent": 0.125,
+        "specie": "beluga",
+        "variant": 0.1
+      }
+    ],
+    "level_max": 53,
+    "level_min": 37,
+    "total": 120
+  },
   "meadow_springs": {
     "group": [
       {

@@ -364,7 +364,7 @@
     "id": "careful",
     "name": "¦movessetup_movedefine_038¦",
     "pow": 45,
-    "price": 0,
+    "price": 50,
     "targ": 12,
     "type": 1,
     "use": 0
@@ -1310,7 +1310,7 @@
     "id": "kick",
     "name": "¦movessetup_movedefine_205¦",
     "pow": 65,
-    "price": 0,
+    "price": 25,
     "targ": 8,
     "type": 0,
     "use": 0
@@ -1560,7 +1560,7 @@
     "id": "minddown",
     "name": "¦movessetup_movedefine_049¦",
     "pow": 70,
-    "price": 0,
+    "price": 25,
     "targ": 0,
     "type": 1,
     "use": 0
@@ -2274,7 +2274,7 @@
     "id": "shieldbreaker",
     "name": "¦movessetup_movedefine_047¦",
     "pow": 70,
-    "price": 0,
+    "price": 45,
     "targ": 0,
     "type": 1,
     "use": 0
@@ -2302,7 +2302,7 @@
     "id": "sidespin",
     "name": "¦movessetup_movedefine_070¦",
     "pow": 60,
-    "price": 0,
+    "price": 55,
     "targ": 12,
     "type": 2,
     "use": 0
@@ -2358,7 +2358,7 @@
     "id": "snore",
     "name": "¦movessetup_movedefine_040¦",
     "pow": 70,
-    "price": 0,
+    "price": 30,
     "targ": 0,
     "type": 1,
     "use": 0
@@ -2470,7 +2470,7 @@
     "id": "starterside",
     "name": "¦movessetup_movedefine_091¦",
     "pow": 35,
-    "price": 0,
+    "price": 50,
     "targ": 12,
     "type": 2,
     "use": 0
@@ -2596,7 +2596,7 @@
     "id": "stretch",
     "name": "¦movessetup_movedefine_208¦",
     "pow": 0,
-    "price": 0,
+    "price": 25,
     "targ": 1,
     "type": 4,
     "use": 0
@@ -3037,7 +3037,7 @@
     "id": "wornout",
     "name": "¦movessetup_movedefine_124¦",
     "pow": 0,
-    "price": 0,
+    "price": 30,
     "targ": 1,
     "type": 4,
     "use": 0

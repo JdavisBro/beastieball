@@ -18,7 +18,7 @@ function statCalc(
   return (
     5 +
     round5Ceil(
-      (base_stat + Math.floor(training / 4)) *
+      (base_stat - 5 + Math.floor(training / 4)) *
         (level / 50) *
         (0.7 + 0.3 * coaching),
     )

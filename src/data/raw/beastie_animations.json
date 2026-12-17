@@ -660,7 +660,7 @@
   "_sprBeluga": {
     "anim_data": {
       "air": { "frames": { "bpm_paired": [] } },
-      "bad": { "frames": { "bpm_paired": [], "endFrame": 6, "startFrame": 6 } },
+      "bad": { "frames": { "bpm_paired": [], "endFrame": 4, "startFrame": 4 } },
       "fall": {
         "frames": { "bpm_paired": [], "endFrame": 4, "startFrame": 4 }
       },
@@ -684,7 +684,7 @@
         "frames": { "bpm_paired": [], "endFrame": 3, "startFrame": 3 }
       }
     },
-    "ball": { "x": 43, "y": -376 },
+    "ball": { "x": 116, "y": -581 },
     "colors": [
       {
         "array": [
@@ -706,23 +706,29 @@
           { "color": 14021366, "x": 0.4533333333 },
           { "color": 16774893, "x": 1 }
         ]
-      }
+      },
+      { "array": [{ "color": 8079822, "x": 0.5 }] }
     ],
     "colors2": null,
     "evo1": { "anim": "good", "scale": 2, "x": 0, "y": 0 },
     "evo2": { "anim": "good", "scale": 2, "x": 0, "y": 0 },
     "evo3": { "anim": "good", "scale": 2, "x": 0, "y": 0 },
     "loco_data": {
-      "float_dist": 45,
+      "float_dist": 15,
       "float_wave": 2,
       "hop_height": 0,
       "move_accel": 0.04,
       "move_pause_frames": [],
       "move_to_idle_transition_frames": []
     },
-    "miss": { "x": 139, "y": -178 },
-    "partner": { "angle": 32.8557090759, "anim": "spike", "x": 212, "y": -200 },
-    "ready": { "x": 192, "y": -254 },
+    "miss": { "x": 91, "y": -176 },
+    "partner": {
+      "angle": 319.8304138184,
+      "anim": "volley",
+      "x": 452,
+      "y": -293
+    },
+    "ready": { "x": 250, "y": -540 },
     "shiny": [
       {
         "array": [
@@ -744,9 +750,10 @@
           { "color": 16774630, "x": 0.48 },
           { "color": 14090238, "x": 0.98 }
         ]
-      }
+      },
+      { "array": [{ "color": 8080590, "x": 0.5 }] }
     ],
-    "splash": { "angle": -10, "anim": "ready", "x": 151, "y": -167 }
+    "splash": { "angle": -10, "anim": "ready", "x": 168, "y": -96 }
   },
   "_sprBestie": {
     "anim_data": {
@@ -3083,9 +3090,9 @@
     "splash": { "angle": -10, "anim": "volley", "x": 224, "y": -188 }
   },
   "_sprCrab_alt": {
-    "anim_data": { "__Elephant_Circular_Ref__": 1384 },
+    "anim_data": { "__Elephant_Circular_Ref__": 1388 },
     "ball": { "x": -155, "y": -429 },
-    "colors": { "__Elephant_Circular_Ref__": 2062 },
+    "colors": { "__Elephant_Circular_Ref__": 2068 },
     "colors2": [
       {
         "array": [
@@ -3120,7 +3127,7 @@
     "evo1": { "anim": "good", "scale": 2, "x": 0, "y": 0 },
     "evo2": { "anim": "good", "scale": 2, "x": 0, "y": 0 },
     "evo3": { "anim": "good", "scale": 2, "x": 0, "y": 0 },
-    "loco_data": { "__Elephant_Circular_Ref__": 1447 },
+    "loco_data": { "__Elephant_Circular_Ref__": 1451 },
     "miss": { "x": 36, "y": -190 },
     "partner": {
       "angle": 328.4802246094,
@@ -3129,7 +3136,7 @@
       "y": -264
     },
     "ready": { "x": 288, "y": -475 },
-    "shiny": { "__Elephant_Circular_Ref__": 2114 },
+    "shiny": { "__Elephant_Circular_Ref__": 2120 },
     "splash": { "angle": -10, "anim": "good", "x": 130, "y": -223 }
   },
   "_sprCroc": {
@@ -5364,10 +5371,27 @@
       "good": {
         "frames": { "bpm_paired": [], "endFrame": 5, "startFrame": 5 }
       },
-      "idle": { "frames": { "bpm_paired": [] } },
+      "idle": {
+        "frames": [
+          {
+            "bpm_paired": [],
+            "endFrame": 37,
+            "startFrame": 20,
+            "transitions": [0, 0, 1]
+          },
+          {
+            "bpm_paired": [],
+            "endFrame": 55,
+            "startFrame": 38,
+            "transitions": [0]
+          }
+        ],
+        "speed": 0.5
+      },
       "menu": { "frames": { "bpm_paired": [] } },
       "move": {
-        "frames": { "bpm_paired": [], "endFrame": 1, "startFrame": 1 }
+        "frames": { "bpm_paired": [], "endFrame": 19, "startFrame": 9 },
+        "speed": 0.75
       },
       "ready": {
         "frames": { "bpm_paired": [], "endFrame": 2, "startFrame": 2 }
@@ -5376,6 +5400,7 @@
       "spike": {
         "frames": { "bpm_paired": [], "endFrame": 7, "startFrame": 7 }
       },
+      "stop": { "frames": { "bpm_paired": [] } },
       "volley": {
         "frames": { "bpm_paired": [], "endFrame": 3, "startFrame": 3 }
       }
@@ -9097,7 +9122,7 @@
   "_sprMonkey": {
     "anim_data": {
       "air": { "frames": { "bpm_paired": [] } },
-      "bad": { "frames": { "bpm_paired": [], "endFrame": 6, "startFrame": 6 } },
+      "bad": { "frames": { "bpm_paired": [], "endFrame": 7, "startFrame": 7 } },
       "fall": {
         "frames": { "bpm_paired": [], "endFrame": 4, "startFrame": 4 }
       },
@@ -9106,21 +9131,20 @@
       },
       "idle": { "frames": { "bpm_paired": [] } },
       "menu": { "frames": { "bpm_paired": [] } },
-      "move": {
-        "frames": { "bpm_paired": [], "endFrame": 1, "startFrame": 1 }
-      },
+      "move": { "frames": { "bpm_paired": [] } },
       "ready": {
         "frames": { "bpm_paired": [], "endFrame": 2, "startFrame": 2 }
       },
       "special": { "frames": { "bpm_paired": [] } },
       "spike": {
-        "frames": { "bpm_paired": [], "endFrame": 7, "startFrame": 7 }
+        "frames": { "bpm_paired": [], "endFrame": 8, "startFrame": 8 }
       },
+      "stop": { "frames": { "bpm_paired": [] } },
       "volley": {
         "frames": { "bpm_paired": [], "endFrame": 3, "startFrame": 3 }
       }
     },
-    "ball": { "x": 129, "y": -112 },
+    "ball": { "x": 135, "y": -146 },
     "colors": [
       {
         "array": [
@@ -9153,10 +9177,10 @@
       },
       {
         "array": [
-          { "color": 12173289, "x": 0 },
-          { "color": 8281087, "x": 0.44 },
-          { "color": 4527103, "x": 0.9433333333 },
-          { "color": 5047277, "x": 1 }
+          { "color": 7899376, "x": 0 },
+          { "color": 6635775, "x": 0.3333333333 },
+          { "color": 6362111, "x": 0.9433333333 },
+          { "color": 8259570, "x": 1 }
         ]
       }
     ],
@@ -9168,14 +9192,14 @@
       "move_pause_frames": [],
       "move_to_idle_transition_frames": []
     },
-    "miss": { "x": 113, "y": -122 },
+    "miss": { "x": -33, "y": -144 },
     "partner": {
       "angle": 341.9129943848,
       "anim": "spike",
-      "x": 358,
-      "y": -313
+      "x": 347,
+      "y": -309
     },
-    "ready": { "x": 204, "y": -406 },
+    "ready": { "x": 188, "y": -388 },
     "shiny": [
       {
         "array": [
@@ -9201,10 +9225,10 @@
       },
       {
         "array": [
-          { "color": 12173289, "x": 0 },
-          { "color": 8281087, "x": 0.44 },
-          { "color": 4527103, "x": 0.9433333333 },
-          { "color": 5047277, "x": 1 }
+          { "color": 7899376, "x": 0 },
+          { "color": 6635775, "x": 0.3333333333 },
+          { "color": 6362111, "x": 0.9433333333 },
+          { "color": 8258802, "x": 1 }
         ]
       }
     ],
@@ -10660,25 +10684,38 @@
   "_sprOlm1": {
     "anim_data": {
       "air": { "frames": { "bpm_paired": [] } },
-      "bad": { "frames": { "bpm_paired": [], "endFrame": 6, "startFrame": 6 } },
+      "bad": { "frames": { "bpm_paired": [], "endFrame": 7, "startFrame": 7 } },
       "fall": {
         "frames": { "bpm_paired": [], "endFrame": 4, "startFrame": 4 }
       },
       "good": {
         "frames": { "bpm_paired": [], "endFrame": 5, "startFrame": 5 }
       },
-      "idle": { "frames": { "bpm_paired": [] } },
-      "menu": { "frames": { "bpm_paired": [] } },
-      "move": {
-        "frames": { "bpm_paired": [], "endFrame": 1, "startFrame": 1 }
+      "idle": {
+        "frames": {
+          "bpm_paired": [],
+          "endFrame": 39,
+          "holds": {
+            "24": [1, 2, 2],
+            "26": 3,
+            "28": [2, 2, 3],
+            "31": 1,
+            "35": [2, 3, 3, 3],
+            "39": [2, 2, 3]
+          },
+          "startFrame": 23
+        }
       },
+      "menu": { "frames": { "bpm_paired": [] } },
+      "move": { "frames": { "bpm_paired": [] } },
       "ready": {
         "frames": { "bpm_paired": [], "endFrame": 2, "startFrame": 2 }
       },
       "special": { "frames": { "bpm_paired": [] } },
       "spike": {
-        "frames": { "bpm_paired": [], "endFrame": 7, "startFrame": 7 }
+        "frames": { "bpm_paired": [], "endFrame": 8, "startFrame": 8 }
       },
+      "stop": { "frames": { "bpm_paired": [] } },
       "volley": {
         "frames": { "bpm_paired": [], "endFrame": 3, "startFrame": 3 }
       }
@@ -10700,13 +10737,13 @@
     "loco_data": {
       "float_wave_freq": 400,
       "hop_height": 0,
-      "hop_length": 2,
-      "hop_wobble": 5,
+      "hop_length": 1,
+      "hop_wobble": 12,
       "move_pause_frames": [],
       "move_to_idle_transition_frames": []
     },
-    "miss": { "x": 88, "y": -96 },
-    "partner": { "angle": 315.6780395508, "anim": "good", "x": 240, "y": -268 },
+    "miss": { "x": 24, "y": -125 },
+    "partner": { "angle": 314.3772583008, "anim": "good", "x": 221, "y": -195 },
     "ready": { "x": 153, "y": -279 },
     "shiny": [
       {
@@ -12747,14 +12784,14 @@
     }
   },
   "_sprRat_alt": {
-    "anim_data": { "__Elephant_Circular_Ref__": 5786 },
+    "anim_data": { "__Elephant_Circular_Ref__": 5798 },
     "ball": { "x": 154.8, "y": -261.6 },
-    "colors": { "__Elephant_Circular_Ref__": 8606 },
+    "colors": { "__Elephant_Circular_Ref__": 8631 },
     "colors2": null,
     "evo1": { "anim": "good", "scale": 2, "x": 0, "y": 0 },
     "evo2": { "anim": "good", "scale": 2, "x": 0, "y": 0 },
     "evo3": { "anim": "good", "scale": 2, "x": 0, "y": 0 },
-    "loco_data": { "__Elephant_Circular_Ref__": 5864 },
+    "loco_data": { "__Elephant_Circular_Ref__": 5876 },
     "miss": { "x": 222.8571428571, "y": -114.2857142857 },
     "partner": {
       "angle": 305.217590332,
@@ -12763,7 +12800,7 @@
       "y": -1.2
     },
     "ready": { "x": 139.4285714286, "y": -286.8571428571 },
-    "shiny": { "__Elephant_Circular_Ref__": 8655 },
+    "shiny": { "__Elephant_Circular_Ref__": 8680 },
     "splash": {
       "angle": 344.1231689453,
       "anim": "volley",
@@ -14187,6 +14224,7 @@
       "spike": {
         "frames": { "bpm_paired": [], "endFrame": 7, "startFrame": 7 }
       },
+      "stop": { "frames": { "bpm_paired": [] } },
       "volley": {
         "frames": { "bpm_paired": [], "endFrame": 3, "startFrame": 3 }
       }
@@ -16147,30 +16185,85 @@
   "_sprSnowspirit": {
     "anim_data": {
       "air": { "frames": { "bpm_paired": [] } },
-      "bad": { "frames": { "bpm_paired": [], "endFrame": 6, "startFrame": 6 } },
+      "bad": { "frames": { "bpm_paired": [], "endFrame": 5, "startFrame": 5 } },
       "fall": {
-        "frames": { "bpm_paired": [], "endFrame": 4, "startFrame": 4 }
+        "frames": { "bpm_paired": [], "endFrame": 3, "startFrame": 3 }
       },
       "good": {
-        "frames": { "bpm_paired": [], "endFrame": 5, "startFrame": 5 }
+        "frames": { "bpm_paired": [], "endFrame": 4, "startFrame": 4 }
       },
-      "idle": { "frames": { "bpm_paired": [] } },
+      "idle": {
+        "frames": [
+          {
+            "bpm_paired": [],
+            "endFrame": 9,
+            "holds": { "8": [8, 12, 16], "9": [8, 12, 16, 20] },
+            "startFrame": 8,
+            "transitions": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+          },
+          {
+            "bpm_paired": [],
+            "endFrame": 14,
+            "holds": { "10": 1, "12": 3, "13": 3, "14": [8, 12, 12, 16, 16] },
+            "sounds": { "10": 2 },
+            "startFrame": 10,
+            "transitions": [2]
+          },
+          {
+            "bpm_paired": [],
+            "endFrame": 33,
+            "holds": { "30": 4, "31": 3, "32": 3 },
+            "sounds": { "32": 2 },
+            "startFrame": 30,
+            "transitions": [0]
+          }
+        ]
+      },
       "menu": { "frames": { "bpm_paired": [] } },
       "move": {
-        "frames": { "bpm_paired": [], "endFrame": 1, "startFrame": 1 }
+        "bounces_in": 0,
+        "frames": [
+          {
+            "bpm_paired": [],
+            "endFrame": 20,
+            "holds": { "10": 1, "12": 0, "13": 0, "14": 0, "17": 1, "8": 1 },
+            "sounds": { "11": 2, "17": 2 },
+            "startFrame": 10,
+            "transitions": [1]
+          },
+          {
+            "bpm_paired": [],
+            "endFrame": 23,
+            "holds": { "21": 2, "22": 2, "23": 2 },
+            "startFrame": 21,
+            "transitions": [1]
+          }
+        ]
       },
       "ready": {
-        "frames": { "bpm_paired": [], "endFrame": 2, "startFrame": 2 }
+        "frames": { "bpm_paired": [], "endFrame": 1, "startFrame": 1 }
       },
       "special": { "frames": { "bpm_paired": [] } },
       "spike": {
-        "frames": { "bpm_paired": [], "endFrame": 7, "startFrame": 7 }
+        "frames": { "bpm_paired": [], "endFrame": 6, "startFrame": 6 }
+      },
+      "stop": {
+        "bounces_in": 0,
+        "bounces_out": 0,
+        "frames": {
+          "bpm_paired": [],
+          "endFrame": 33,
+          "holds": { "24": 1, "25": 1, "28": 3, "29": 4 },
+          "sounds": { "26": 3, "32": 2 },
+          "startFrame": 24
+        },
+        "loop": [""]
       },
       "volley": {
-        "frames": { "bpm_paired": [], "endFrame": 3, "startFrame": 3 }
+        "frames": { "bpm_paired": [], "endFrame": 2, "startFrame": 2 }
       }
     },
-    "ball": { "x": 89, "y": -337 },
+    "ball": { "x": 138, "y": -356 },
     "colors": [
       {
         "array": [
@@ -16199,12 +16292,17 @@
     "evo2": { "anim": "good", "scale": 2, "x": 0, "y": 0 },
     "evo3": { "anim": "good", "scale": 2, "x": 0, "y": 0 },
     "loco_data": {
-      "move_pause_frames": [],
-      "move_to_idle_transition_frames": []
+      "move_accel": 0.25,
+      "move_decel": 1,
+      "move_pause_frames": [10, 11, 12, 13, 14, 15, 16],
+      "move_speed": 2,
+      "move_speed_start": -40,
+      "move_to_idle_transition_anim": "stop",
+      "move_to_idle_transition_frames": [21, 22, 23, 20, 19]
     },
-    "miss": { "x": 156, "y": -97 },
-    "partner": { "angle": 31.6571655273, "anim": "good", "x": -9, "y": -160 },
-    "ready": { "x": 188, "y": -451 },
+    "miss": { "x": 158, "y": -124 },
+    "partner": { "angle": 8.5871677399, "anim": "good", "x": 106, "y": -282 },
+    "ready": { "x": 187, "y": -412 },
     "shiny": [
       {
         "array": [
@@ -16230,7 +16328,7 @@
         ]
       }
     ],
-    "splash": { "angle": -10, "anim": "ready", "x": 65, "y": -84 }
+    "splash": { "angle": -10, "anim": "ready", "x": 68, "y": -93 }
   },
   "_sprSpirit": {
     "anim_data": {
@@ -17763,27 +17861,245 @@
   "_sprWizard": {
     "anim_data": {
       "air": { "frames": { "bpm_paired": [], "endFrame": 2, "startFrame": 2 } },
-      "bad": { "frames": { "bpm_paired": [], "endFrame": 6, "startFrame": 6 } },
+      "bad": {
+        "frames": [
+          {
+            "bpm_paired": [],
+            "endFrame": 6,
+            "holds": { "6": [24, 36, 48, 48] },
+            "startFrame": 6,
+            "transitions": [1]
+          },
+          {
+            "bpm_paired": [],
+            "endFrame": 29,
+            "holds": { "23": 1, "27": 1, "28": 3, "29": 3 },
+            "startFrame": 23,
+            "transitions": [2]
+          },
+          {
+            "bpm_paired": [],
+            "endFrame": 30,
+            "holds": { "30": 18, "31": 8 },
+            "startFrame": 30,
+            "transitions": [2, 2, 2, 2, 2, 3]
+          },
+          {
+            "bpm_paired": [],
+            "endFrame": 48,
+            "holds": { "42": 1, "43": 2, "48": 4 },
+            "startFrame": 42,
+            "transitions": [4, 4, 6]
+          },
+          {
+            "bpm_paired": [],
+            "endFrame": 52,
+            "holds": { "52": [6, 8, 10, 12] },
+            "startFrame": 49,
+            "transitions": [5, 7, 7, 7]
+          },
+          {
+            "bpm_paired": [],
+            "endFrame": 59,
+            "startFrame": 55,
+            "transitions": [2]
+          },
+          {
+            "bpm_paired": [],
+            "endFrame": 48,
+            "holds": { "48": [4, 6, 8, 12] },
+            "startFrame": 48,
+            "transitions": [5]
+          },
+          {
+            "bpm_paired": [],
+            "endFrame": 54,
+            "holds": { "54": [6, 8, 10, 12] },
+            "startFrame": 53,
+            "transitions": [5]
+          }
+        ]
+      },
       "fall": {
         "frames": { "bpm_paired": [], "endFrame": 4, "startFrame": 4 }
       },
       "good": {
         "frames": { "bpm_paired": [], "endFrame": 5, "startFrame": 5 }
       },
-      "idle": { "frames": { "bpm_paired": [] } },
+      "idle": {
+        "frames": [
+          {
+            "bpm_paired": [],
+            "endFrame": 70,
+            "holds": {
+              "61": 4,
+              "62": 4,
+              "63": 4,
+              "64": 4,
+              "65": 3,
+              "66": 3,
+              "67": 4,
+              "68": 4,
+              "69": [3, 4, 4, 5, 6],
+              "70": 4
+            },
+            "startFrame": 61,
+            "transitions": [0, 0, 0]
+          },
+          {
+            "bpm_paired": [],
+            "endFrame": 98,
+            "holds": {
+              "71": 4,
+              "72": 4,
+              "73": 4,
+              "74": 4,
+              "75": 4,
+              "76": 1,
+              "78": 1,
+              "80": 2,
+              "82": 1,
+              "83": 2,
+              "84": 4,
+              "85": 4,
+              "86": 1,
+              "87": 2,
+              "88": 1,
+              "90": 1,
+              "91": 1,
+              "92": 1,
+              "93": 3,
+              "94": 3,
+              "95": 3,
+              "96": 4,
+              "97": 4,
+              "98": 1
+            },
+            "startFrame": 71,
+            "transitions": [2]
+          },
+          {
+            "bpm_paired": [],
+            "endFrame": 109,
+            "holds": {
+              "100": 1,
+              "101": 4,
+              "102": 4,
+              "103": 2,
+              "107": 2,
+              "108": 1,
+              "109": 3
+            },
+            "startFrame": 99,
+            "transitions": [0]
+          },
+          {
+            "bpm_paired": [],
+            "endFrame": 152,
+            "holds": {
+              "110": 4,
+              "111": 4,
+              "112": 4,
+              "113": 3,
+              "116": 3,
+              "119": 4,
+              "126": 4,
+              "127": 4,
+              "128": 1,
+              "130": 3,
+              "131": 4,
+              "132": 4,
+              "133": 4,
+              "136": 1,
+              "137": 3,
+              "138": 3,
+              "139": 3,
+              "141": 1,
+              "142": 3,
+              "143": 3,
+              "144": 3,
+              "146": 1,
+              "147": 1,
+              "148": 1,
+              "150": 1,
+              "151": 4,
+              "152": 4
+            },
+            "startFrame": 110,
+            "transitions": [0]
+          }
+        ]
+      },
       "menu": { "frames": { "bpm_paired": [] } },
       "move": {
-        "frames": { "bpm_paired": [], "endFrame": 1, "startFrame": 1 }
+        "frames": {
+          "bpm_paired": [],
+          "endFrame": 19,
+          "holds": {
+            "12": 1,
+            "14": 1,
+            "15": 1,
+            "16": 1,
+            "17": 1,
+            "18": 1,
+            "19": 1
+          },
+          "startFrame": 11
+        },
+        "speed": 1.1
       },
       "ready": {
         "frames": { "bpm_paired": [], "endFrame": 2, "startFrame": 2 }
       },
       "special": {
-        "frames": { "bpm_paired": [], "endFrame": 8, "startFrame": 8 }
+        "frames": [
+          {
+            "bpm_paired": [],
+            "endFrame": 8,
+            "holds": { "8": 24 },
+            "startFrame": 8,
+            "transitions": [0, 0, 0, 0, 0, 0, 1]
+          },
+          {
+            "bpm_paired": [],
+            "endFrame": 48,
+            "holds": { "42": 1, "48": 4 },
+            "startFrame": 42,
+            "transitions": [2, 3, 3]
+          },
+          {
+            "bpm_paired": [],
+            "endFrame": 48,
+            "holds": { "48": [8, 10, 12, 16] },
+            "startFrame": 48,
+            "transitions": [5]
+          },
+          {
+            "bpm_paired": [],
+            "endFrame": 52,
+            "holds": { "52": [6, 8, 10, 12] },
+            "startFrame": 49,
+            "transitions": [4, 4, 5]
+          },
+          {
+            "bpm_paired": [],
+            "endFrame": 54,
+            "holds": { "54": [8, 10, 12, 16] },
+            "startFrame": 53,
+            "transitions": [5]
+          },
+          {
+            "bpm_paired": [],
+            "endFrame": 59,
+            "startFrame": 55,
+            "transitions": [0]
+          }
+        ]
       },
       "spike": {
         "frames": { "bpm_paired": [], "endFrame": 7, "startFrame": 7 }
       },
+      "stop": { "frames": { "bpm_paired": [] } },
       "volley": {
         "frames": { "bpm_paired": [], "endFrame": 3, "startFrame": 3 }
       }
@@ -17841,7 +18157,7 @@
     "partner": {
       "angle": 321.8924255371,
       "anim": "volley",
-      "x": 277,
+      "x": 282,
       "y": -128
     },
     "ready": { "x": 230, "y": -244 },
@@ -17884,7 +18200,21 @@
       "idle": { "frames": { "bpm_paired": [] } },
       "menu": { "frames": { "bpm_paired": [] } },
       "move": {
-        "frames": { "bpm_paired": [], "endFrame": 1, "startFrame": 1 }
+        "frames": {
+          "bpm_paired": [],
+          "endFrame": 18,
+          "holds": { "12": 1, "13": 1, "17": 3, "8": 3 },
+          "sounds": {
+            "10": 1,
+            "11": 0,
+            "12": -1,
+            "13": -1,
+            "14": 0,
+            "16": -1,
+            "8": 1
+          },
+          "startFrame": 8
+        }
       },
       "ready": {
         "frames": { "bpm_paired": [], "endFrame": 2, "startFrame": 2 }
@@ -17893,11 +18223,12 @@
       "spike": {
         "frames": { "bpm_paired": [], "endFrame": 7, "startFrame": 7 }
       },
+      "stop": { "frames": { "bpm_paired": [] } },
       "volley": {
         "frames": { "bpm_paired": [], "endFrame": 3, "startFrame": 3 }
       }
     },
-    "ball": { "x": 427, "y": -360 },
+    "ball": { "x": 182, "y": -300 },
     "colors": [
       {
         "array": [
@@ -17951,13 +18282,12 @@
       "hop_length": 2.2,
       "hop_shake": 0.2,
       "move_pause_frames": [],
-      "move_speed": 1.2,
       "move_speed_start": -0.5,
       "move_to_idle_transition_frames": [],
       "squishiness": 0,
       "stretchiness": 0
     },
-    "miss": { "x": 266, "y": -246 },
+    "miss": { "x": 327, "y": -221 },
     "partner": { "angle": 11.1648797989, "anim": "spike", "x": 368, "y": -623 },
     "ready": { "x": 449, "y": -544 },
     "shiny": [
@@ -18002,7 +18332,7 @@
         ]
       }
     ],
-    "splash": { "angle": 350.2104797363, "anim": "ready", "x": 127, "y": -300 }
+    "splash": { "angle": 350.2104797363, "anim": "ready", "x": 192, "y": -284 }
   },
   "_sprbardatiel": {
     "anim_data": {

@@ -604,10 +604,50 @@
       "y": 24132
     },
     {
+      "id": "gift_rainpath_1_0",
+      "items": [["heal_max", 1.0]],
+      "x": -60174,
+      "y": -35319
+    },
+    {
+      "id": "gift_rainpath_1_1",
+      "items": [["sell3", 1.0]],
+      "x": -55708,
+      "y": -34881
+    },
+    {
+      "id": "gift_rainpath_2_0",
+      "items": [["trainspray_a", 1.0]],
+      "x": -62938,
+      "y": -36708.0
+    },
+    {
+      "id": "gift_rainpath_2_1",
+      "items": [
+        ["train_bd", 4.0],
+        ["train_hd", 4.0],
+        ["train_md", 4.0]
+      ],
+      "x": -65178,
+      "y": -36044.0
+    },
+    {
+      "id": "gift_rainpath_3_0",
+      "items": [["train_level", 1.0]],
+      "x": -66268,
+      "y": -34627
+    },
+    {
       "id": "gift_reserve_secret_0",
       "items": [["lure_b", 1.0]],
       "x": -6106,
       "y": -3446
+    },
+    {
+      "id": "gift_ridge_0",
+      "items": [["jersey5", 1.0]],
+      "x": -67402,
+      "y": -31812
     },
     {
       "id": "gift_seacave3_0",
@@ -732,6 +772,7 @@
     { "lever_id": "mtn_windy", "position": [-60373, -46062] },
     { "lever_id": "park_1", "position": [-27337, -12705] },
     { "lever_id": "abandoned_rail", "position": [-6070, -9745] },
+    { "lever_id": "ridge_n", "position": [-66956, -32582] },
     { "lever_id": "seacave1", "position": [-48336, 10656] },
     { "lever_id": "seapuzzle1", "position": [-43330, 2502] },
     { "lever_id": "seapuzzle2", "position": [-42135, 2228] },
@@ -804,6 +845,14 @@
     "park_1": [{ "position": [-22130.5, -12271.5], "angle": 290.8544616699 }],
     "abandoned_rail": [
       { "position": [-18135, -9800], "angle": 116.5650405884 }
+    ],
+    "ridge_n": [
+      { "position": [-66045, -32101], "angle": 0 },
+      { "position": [-70380, -31294], "angle": 254.0545959473 }
+    ],
+    "ridge_s": [
+      { "position": [-66590, -31026], "angle": 180 },
+      { "position": [-70612, -31806], "angle": 83.6598052979 }
     ],
     "seacave1": [{ "position": [-47285, 9835], "angle": 0 }],
     "seapuzzle1": [{ "position": [-43308, 2883], "angle": 0 }],
@@ -906,6 +955,7 @@
     { "position": [-61767, 6359], "encounter": "mangrove_4_0" },
     { "position": [-56741, 7363], "encounter": "mangrove_boss" },
     { "position": [-34966, -33776], "encounter": "meadows_2_0" },
+    { "position": [-37136, -40888], "encounter": "supermoth" },
     { "position": [-43616, -36301], "encounter": "mountain_1_0" },
     { "position": [-47304, -36554], "encounter": "mountain_2_0" },
     { "position": [-49474, -41534], "encounter": "mountain_3_1" },
@@ -920,7 +970,7 @@
     { "position": [-12265, -39690], "encounter": "myth_forest5" },
     { "position": [-11894, -44483], "encounter": "myth_forest_yeti" },
     { "position": [-24075, -40791], "encounter": "myth_forest_west" },
-    { "position": [-28692, -40994], "encounter": "myth_forest_side_0" },
+    { "position": [-28697, -41017], "encounter": "myth_forest_side_0" },
     { "position": [-24183.5, -16261.5], "encounter": "park1_0" },
     { "position": [-27076.5, -18078.5], "encounter": "park1_1" },
     { "position": [-28927, -13046], "encounter": "city_rail_east_0" },
@@ -932,8 +982,13 @@
     { "position": [-34267, -17734], "encounter": "railbridge_0" },
     { "position": [-6912, -10896], "encounter": "railtrail_3_0" },
     { "position": [-9275, -10231], "encounter": "railtrail_3_1" },
+    { "position": [-54490, -33981], "encounter": "rainpath_1_0" },
+    { "position": [-59142, -34089], "encounter": "rainpath_1_1" },
+    { "position": [-66169, -35447], "encounter": "rainpath_3_0" },
+    { "position": [-66387, -33588], "encounter": "rainpath_3_1" },
     { "position": [-7286, -4267], "encounter": "reserve_dino" },
     { "position": [-11353, -7054], "encounter": "reserve_boss" },
+    { "position": [-68455, -31759], "encounter": "korwin2" },
     { "position": [-47459, 10165], "encounter": "seacave2_0" },
     { "position": [-46668, 3673], "encounter": "seacave3_0" },
     { "position": [-40338, 2189], "encounter": "seacave4_0" },

@@ -82,6 +82,9 @@
         "BodySpiritDefChange": "Body + Spirit DEF Change",
         "BodyMindDefChange": "Body + Mind DEF Change",
         "SpiritMindDefChange": "Spirit + Mind DEF Change",
+        "BodyPowDefChange": "Body POW + DEF Change",
+        "SpiritPowDefChange": "Spirit POW + DEF Change",
+        "MindPowDefChange": "Mind POW + DEF Change",
         "AllPowChange": "All POW Change",
         "AllDefChange": "All DEF Change",
         "WeakDefChange": "Weakest DEF Change",
@@ -216,7 +219,8 @@
         "otherTeam": "Other Team",
         "nearestEnemy": "Nearest Enemy",
         "frontRowActiveTeam": "Front Row Active Team",
-        "userAndTarget": "User and Target"
+        "userAndTarget": "User and Target",
+        "userAndNearestOpponent": "User and Nearest Opponent"
       },
       "field": {
         "ally": "Ally Field",

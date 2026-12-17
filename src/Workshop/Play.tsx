@@ -208,6 +208,9 @@ const DEFAULT_EFFECT_INFO: TemplateEffectInfo &
         <option value={12}>
           {L("workshop.play.effectTarget.userAndTarget")}
         </option>
+        <option value={13}>
+          {L("workshop.play.effectTarget.userAndNearestOpponent")}
+        </option>
       </select>
     );
   },
@@ -318,6 +321,9 @@ const EFFECT_INFO: EffectInfo[] = [
   { id: MoveEffectType.BodySpiritDefChange, title: "BodySpiritDefChange" },
   { id: MoveEffectType.BodyMindDefChange, title: "BodyMindDefChange" },
   { id: MoveEffectType.SpiritMindDefChange, title: "SpiritMindDefChange" },
+  { id: MoveEffectType.BodyPowDefChange, title: "BodyPowDefChange" },
+  { id: MoveEffectType.SpiritPowDefChange, title: "SpiritPowDefChange" },
+  { id: MoveEffectType.MindPowDefChange, title: "MindPowDefChange" },
   { id: MoveEffectType.AllPowChange, title: "AllPowChange" },
   { id: MoveEffectType.AllDefChange, title: "AllDefChange" },
   { id: MoveEffectType.WeakDefChange, title: "WeakDefChange" },

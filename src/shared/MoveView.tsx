@@ -34,6 +34,7 @@ const TARGET_STRINGS: Record<number, string> = {
   10: "movedefine_051", // front row active team
   11: "movedefine_034", // active team
   12: "movedefine_052", // target and self
+  13: "movedefine_060", // nearest opponent and self
 };
 
 const ALT_TARGET_STRINGS: Record<number, string> = {
@@ -115,9 +116,9 @@ function getEffectString(
     effect.targ
   ];
   if (targKey == undefined) {
-    console.log(`Target ${effect.targ} undefined!! ${effect}`);
+    console.log(`Target ${effect.targ} undefined!!`, effect);
   }
-  const target = L(targKey);
+  const target = targKey ? L(targKey) : "???";
 
   let target_field = FIELD_TARGET[effect.targ]
     ? L(FIELD_TARGET[effect.targ])
@@ -145,7 +146,33 @@ function getEffectString(
     case MoveEffectType.SpiritDefChange:
     case MoveEffectType.MindDefChange:
       return L("movedefine_descadd_024", { // {0}DEF{1} to {target}.
-        "0": `[sprIcon,${effect.eff - 3}]`,
+        "0": `[sprIcon,${effect.eff - MoveEffectType.BodyDefChange}]`,
+        "1": boost,
+        ...target_placeholders,
+      });
+    case MoveEffectType.BodyPowDefChange:
+    case MoveEffectType.SpiritPowDefChange:
+    case MoveEffectType.MindPowDefChange:
+      return L("movedefine_descadd_124", { // {0}POW{0}DEF{1} to {target}.
+        "0": `[sprIcon,${effect.eff - MoveEffectType.BodyPowDefChange}]`,
+        "1": boost,
+        ...target_placeholders,
+      });
+    case MoveEffectType.BodySpiritPowChange:
+    case MoveEffectType.BodyMindPowChange:
+    case MoveEffectType.SpiritMindPowChange:
+      return L("movedefine_descadd_089", { // {0}{2}POW{1} to {target}.
+        "0": `[sprIcon,${effect.eff == MoveEffectType.SpiritMindPowChange ? "1" : "0"}]`,
+        "2": `[sprIcon,${effect.eff == MoveEffectType.BodySpiritPowChange ? "1" : "2"}]`,
+        "1": boost,
+        ...target_placeholders,
+      });
+    case MoveEffectType.BodySpiritDefChange:
+    case MoveEffectType.BodyMindDefChange:
+    case MoveEffectType.SpiritMindDefChange:
+      return L("movedefine_descadd_090", { // {0}{2}DEF{1} to {target}.
+        "0": `[sprIcon,${effect.eff == MoveEffectType.SpiritMindDefChange ? "1" : "0"}]`,
+        "2": `[sprIcon,${effect.eff == MoveEffectType.BodySpiritDefChange ? "1" : "2"}]`,
         "1": boost,
         ...target_placeholders,
       });
@@ -526,25 +553,6 @@ function getEffectString(
       return L("movedefine_descadd_091"); // If ball is hittable: 
     case MoveEffectType.NoRedirect:
       return L("movedefine_descadd_096"); // Always goes where it's targeted.
-
-    case MoveEffectType.BodySpiritPowChange:
-    case MoveEffectType.BodyMindPowChange:
-    case MoveEffectType.SpiritMindPowChange:
-      return L("movedefine_descadd_089", { // {0}{2}POW{1} to {target}.
-        "0": `[sprIcon,${effect.eff == 76 ? "1" : "0"}]`,
-        "2": `[sprIcon,${effect.eff == 74 ? "1" : "2"}]`,
-        "1": boost,
-        ...target_placeholders,
-      });
-    case MoveEffectType.BodySpiritDefChange:
-    case MoveEffectType.BodyMindDefChange:
-    case MoveEffectType.SpiritMindDefChange:
-      return L("movedefine_descadd_090", { // {0}{2}DEF{1} to {target}.
-        "0": `[sprIcon,${effect.eff == 79 ? "1" : "0"}]`,
-        "2": `[sprIcon,${effect.eff == 77 ? "1" : "2"}]`,
-        "1": boost,
-        ...target_placeholders,
-      });
     case MoveEffectType.TraitGive:
       return L("movedefine_descadd_098", { ...target_placeholders }); // Changes {target} trait to user's trait.
     case MoveEffectType.MaxStaminaChange:

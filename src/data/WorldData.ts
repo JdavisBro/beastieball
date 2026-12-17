@@ -45,8 +45,8 @@ export type MapIcon = {
   transit?: number;
   world_x: number;
   world_y: number;
-  x: number;
-  y: number;
+  x?: number;
+  y?: number;
   zoom_view?: number | boolean;
 };
 

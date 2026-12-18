@@ -84,7 +84,7 @@ const ANIMATION_UNIQUE = [
 ];
 
 const IDLE_EXCEPTIONS: string[] = ["sprIbis"];
-const MOVE_EXCEPTIONS: string[] = [];
+const MOVE_EXCEPTIONS: string[] = ["sprYeti"];
 
 function anim_check(anim: string, beastie: BeastieType) {
   if (secrets) return anim;

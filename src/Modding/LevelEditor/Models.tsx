@@ -52,15 +52,19 @@ function ModelChild({
       Math.max(0, Number(palette_slot) - 1) % model.palettes.array.length
     ];
 
+  const flip_x = model.x_scale && model.x_scale < 0 ? -1 : 1;
+  const flip_y = model.y_scale && model.y_scale < 0 ? -1 : 1;
+  const flip_z = model.z_scale && model.z_scale < 0 ? -1 : 1;
+
   return (child as { isMesh: boolean }).isMesh ? (
     <mesh
       onClick={(event) => console.log(model, child, event.object)}
       position={position}
       rotation={[
-        // still broken probably
-        deg2rad(model.x_angle ?? 0),
-        deg2rad(model.y_angle ?? 0),
-        deg2rad(model.z_angle ?? 0),
+        // still broken probably // accounting for scale flipping, three doesn't do it the same as the game...
+        deg2rad(flip_y * flip_z * (model.x_angle ?? 0)),
+        deg2rad(flip_x * flip_z * (model.y_angle ?? 0)),
+        deg2rad(flip_x * flip_y * (model.z_angle ?? 0)),
         "ZYX",
       ]}
       geometry={(child as Mesh).geometry}

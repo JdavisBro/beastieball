@@ -148,6 +148,29 @@ function ObjectProperties({ index }: { index: number }) {
   );
 }
 
+function PortalProperties({ index }: { index: number }) {
+  const { levelStump } = useLevelEditor();
+
+  const portal = levelStump.portals_array[index];
+
+  return (
+    <InfoBox header="Portal">
+      <Property name="x" value={portal.x ?? 0} />
+      <Property name="y" value={portal.y ?? 0} />
+      <Property name="z_offset" value={portal.z_offset ?? 0} />
+      <Property name="x1" value={portal.x1 ?? 0} />
+      <Property name="y1" value={portal.y1 ?? 0} />
+      <Property name="z1" value={portal.z1 ?? 0} />
+      <Property name="x2" value={portal.x2 ?? 0} />
+      <Property name="y2" value={portal.y2 ?? 0} />
+      <Property name="z2" value={portal.z2 ?? 0} />
+      <Property name="destination" value={portal.destination ?? ""} />
+      <Property name="direction" value={portal.direction ?? 0} />
+      <Property name="door" value={!!portal.door} />
+    </InfoBox>
+  );
+}
+
 export default function SelectedPane({
   selection,
 }: {
@@ -163,7 +186,7 @@ export default function SelectedPane({
     case EditorSelectedType.Object:
       return <ObjectProperties index={selection.id} />;
     case EditorSelectedType.Portal:
-      return <div></div>;
+      return <PortalProperties index={selection.id} />;
   }
   return <div></div>;
 }

@@ -1,7 +1,19 @@
-import useLevelEditor, { EditorViewMode } from "./useLevelEditor";
+import useLevelEditor, {
+  EditorSelectedType,
+  EditorViewMode,
+} from "./useLevelEditor";
 import type { Portal } from "../../data/WorldData";
+import { ThreeEvent } from "@react-three/fiber";
 
-function Portal({ portal }: { portal: Portal }) {
+function Portal({
+  portal,
+  selected,
+  onClick,
+}: {
+  portal: Portal;
+  selected: boolean;
+  onClick: (event: ThreeEvent<MouseEvent>) => void;
+}) {
   const { getFloorPos } = useLevelEditor();
 
   const floor_z = getFloorPos(portal.x ?? 0, portal.y ?? 0);
@@ -14,24 +26,28 @@ function Portal({ portal }: { portal: Portal }) {
   const center_z =
     floor_z + (portal.z_offset ?? 0) + (portal.z1 ?? 0) + depth / 2;
   return (
-    <mesh
-      position={[-center_x, center_y, center_z]}
-      onClick={() =>
-        console.log(portal, center_x, center_y, center_z, width, height, depth)
-      }
-    >
+    <mesh position={[-center_x, center_y, center_z]} onClick={onClick}>
       <boxGeometry args={[width, height, depth]} />
-      <meshBasicMaterial wireframe color="red" />
+      <meshBasicMaterial wireframe color={selected ? "orange" : "red"} />
     </mesh>
   );
 }
 
 export default function Portals() {
-  const { levelStump, viewMode } = useLevelEditor();
+  const { levelStump, viewMode, isSelected, setSelected } = useLevelEditor();
 
   if (viewMode == EditorViewMode.Visible) {
     return null;
   }
 
-  return levelStump.portals_array.map((portal) => <Portal portal={portal} />);
+  return levelStump.portals_array.map((portal, index) => (
+    <Portal
+      portal={portal}
+      selected={isSelected(EditorSelectedType.Portal, index)}
+      onClick={(event) => {
+        setSelected(EditorSelectedType.Portal, index);
+        event.stopPropagation();
+      }}
+    />
+  ));
 }

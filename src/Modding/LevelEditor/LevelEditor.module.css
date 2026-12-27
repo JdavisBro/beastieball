@@ -41,6 +41,10 @@
     overflow-y: auto;
     flex: 0 1 auto;
   }
+
+  .properties:last-child {
+    margin-bottom: 60px;
+  }
 }
 
 .property {

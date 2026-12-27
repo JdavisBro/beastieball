@@ -42,6 +42,7 @@ export default function Portals() {
 
   return levelStump.portals_array.map((portal, index) => (
     <Portal
+      key={index}
       portal={portal}
       selected={isSelected(EditorSelectedType.Portal, index)}
       onClick={(event) => {

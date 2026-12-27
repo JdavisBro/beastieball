@@ -1,6 +1,7 @@
 import { DoubleSide, Mesh, Object3D } from "three";
 import { OBJLoader } from "three/addons/loaders/OBJLoader.js";
 import { ThreeEvent, useLoader } from "@react-three/fiber";
+import { Fragment } from "react";
 
 import type { EulerArray, Model, Vec3Array } from "./types";
 import {
@@ -144,8 +145,8 @@ export function ModelElem({
   const position: Vec3Array = [-x, y, z];
   const { rotation, scale } = getModelRotationScale(model);
 
-  return model_obj.children.map((child) => (
-    <>
+  return model_obj.children.map((child, index) => (
+    <Fragment key={index}>
       <ModelChild
         key={child.name}
         onClick={onClick}
@@ -163,7 +164,7 @@ export function ModelElem({
           scale={scale}
         />
       )}
-    </>
+    </Fragment>
   ));
 }
 

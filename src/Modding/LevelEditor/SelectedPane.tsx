@@ -19,6 +19,47 @@ function Property({
   );
 }
 
+function OtherKeyProperties({
+  object,
+  known_keys,
+}: {
+  object: any;
+  known_keys: string[];
+}) {
+  return Object.keys(object)
+    .filter((key) => !known_keys.includes(key))
+    .map((key) => (
+      <Property
+        key={key}
+        name={key}
+        value={
+          typeof object[key] == "object"
+            ? JSON.stringify(object[key])
+            : object[key]
+        }
+      />
+    ));
+}
+
+/* prettier-ignore */
+const SHAPE_GROUP_KEYS = [
+  "_", "x", "y", "z",
+  "water", "effect", "shapes_array",
+];
+
+/* prettier-ignore */
+const SHAPE_KEYS = [
+  "_", "x", "y", "z",
+  "water", "effect", "shapes_array",
+  "visible",
+  "solid", "thickness", "water",
+  "wall_collider", "shadow_caster",
+  "fan", "flat",
+  "grass_model_array", "grass_cover_update_v1",
+  "palette_reference", "side_palette_reference",
+  "points_array", "ramp",
+];
+
 function ShapeProperties({
   groupIndex,
   index,
@@ -40,6 +81,11 @@ function ShapeProperties({
         <Property name="z" value={shapeGroup.z ?? 0} />
         <Property name="water" value={shapeGroup.water ?? false} />
         <Property name="effect" value={shapeGroup.effect ?? 0} />
+        <Property
+          name="shapes_array"
+          value={JSON.stringify(shapeGroup.shapes_array ?? {})}
+        />
+        <OtherKeyProperties object={shapeGroup} known_keys={SHAPE_GROUP_KEYS} />
       </InfoBox>
       <InfoBox header="Shape">
         <Property name="x" value={shape.x ?? 0} />
@@ -75,10 +121,28 @@ function ShapeProperties({
           name="side_palette_reference"
           value={JSON.stringify(shape.side_palette_reference ?? {})}
         />
+        <OtherKeyProperties object={shape} known_keys={SHAPE_KEYS} />
       </InfoBox>
     </>
   );
 }
+
+/* prettier-ignore */
+const MODEL_KEYS = [
+  "_", "name", "model_filename",
+  "x", "y", "z",
+  "u_scale", "x_scale", "y_scale", "z_scale",
+  "x_angle", "y_angle", "z_angle",
+  "shadow_caster",
+  "has_switches", "switches",
+  "has_spawns", "spawns",
+  "has_conditional", "conditional", "conditional_partial",
+  "palettes",
+  "am_static",
+  "effect_layer",
+  "rustle",
+  "near_clips",
+];
 
 function ModelProperties({ index }: { index: number }) {
   const { levelData } = useLevelEditor();
@@ -119,6 +183,7 @@ function ModelProperties({ index }: { index: number }) {
       <Property name="effect_layer" value={model.effect_layer ?? 0} />
       <Property name="rustle" value={model.rustle ?? false} />
       <Property name="near_clips" value={model.near_clips ?? true} />
+      <OtherKeyProperties object={model} known_keys={MODEL_KEYS} />
     </InfoBox>
   );
 }
@@ -139,21 +204,18 @@ function ObjectProperties({ index }: { index: number }) {
       <Property name="x" value={object.x ?? 0} />
       <Property name="y" value={object.y ?? 0} />
       <Property name="z" value={object.z ?? 0} />
-      {Object.keys(object)
-        .filter((key) => !OBJECT_KEYS.includes(key))
-        .map((key) => (
-          <Property
-            name={key}
-            value={
-              typeof object[key] == "object"
-                ? JSON.stringify(object[key])
-                : object[key]
-            }
-          />
-        ))}
+      <OtherKeyProperties object={object} known_keys={OBJECT_KEYS} />
     </InfoBox>
   );
 }
+
+/* prettier-ignore */
+const PORTAL_KEYS = [
+  "_", "x", "y", "z_offset", "ground_z",
+  "x1", "y1", "z1",
+  "x2", "y2", "z2",
+  "destination", "index", "direction", "door",
+];
 
 function PortalProperties({ index }: { index: number }) {
   const { levelStump } = useLevelEditor();
@@ -175,6 +237,7 @@ function PortalProperties({ index }: { index: number }) {
       <Property name="index" value={portal.index ?? 0} />
       <Property name="direction" value={portal.direction ?? 0} />
       <Property name="door" value={!!portal.door} />
+      <OtherKeyProperties object={portal} known_keys={PORTAL_KEYS} />
     </InfoBox>
   );
 }

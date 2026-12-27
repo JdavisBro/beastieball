@@ -213,7 +213,9 @@ function Shape({
     shape.flat && shape.solid
       ? shape.thickness && shape.thickness > 0
         ? shape.thickness
-        : (shape.z ?? 0)
+        : (shape.z ?? 0) > 0
+          ? (shape.z ?? 0)
+          : 0
       : 0;
 
   const { viewMode, levelData } = useLevelEditor();

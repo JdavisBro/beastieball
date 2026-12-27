@@ -1,3 +1,10 @@
+// MARK: Not Game Types
+
+import { EulerOrder } from "three";
+
+export type Vec3Array = [number, number, number];
+export type EulerArray = [number, number, number, EulerOrder];
+
 // MARK: Palette Reference
 
 export type PaletteReference = {
@@ -144,7 +151,7 @@ export type Shape = {
   shadow_caster?: boolean;
 
   fan?: number;
-  flat?: number;
+  flat?: number | boolean;
   grass_model_array?: ModelSpawnArray;
   grass_cover_update_v1?: number;
   object?: ObjectReference;

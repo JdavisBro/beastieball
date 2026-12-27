@@ -9,6 +9,24 @@
   flex-grow: 1;
 }
 
+.canvasContainer {
+  display: flex;
+  flex-grow: 1;
+}
+
+.properties {
+  min-width: 20%;
+}
+
+.property {
+  display: flex;
+  width: 100%;
+}
+
+.property > input {
+  flex-grow: 1;
+}
+
 .fullbox {
   display: flex;
   justify-content: center;

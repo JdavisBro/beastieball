@@ -30,6 +30,8 @@ import { Models } from "./Models";
 import ObjectDrawers from "./ObjectDrawers";
 import styles from "./LevelEditor.module.css";
 import useLevelEditor, {
+  EditorSelected,
+  EditorSelectedType,
   EditorViewMode,
   LevelEditorContext,
   LevelEditorContextType,
@@ -39,6 +41,7 @@ import OpenGraph from "../../shared/OpenGraph";
 import WORLD_DATA, { LevelStump } from "../../data/WorldData";
 import Portals from "./Portals";
 import useLocalization from "../../localization/useLocalization.ts";
+import SelectedPane from "./SelectedPane.tsx";
 
 const AREA_ID_DIRS = [
   "etc/",
@@ -386,6 +389,12 @@ export default function LevelEditor() {
 
   const [viewMode, setViewMode] = useState(EditorViewMode.VisiblePlusObjects);
 
+  const [selected, setSelected] = useState<EditorSelected>({
+    type: EditorSelectedType.None,
+    id: undefined,
+    id2: undefined,
+  });
+
   const navigate = useNavigate();
 
   const context = useMemo<LevelEditorContextType>(
@@ -396,8 +405,13 @@ export default function LevelEditor() {
       palette: WORLD_DATA.palettes[levelData?.palette_name ?? "default"],
       getFloorPos: createFloorPosGetter(levelData),
       isVr,
+      isSelected: (type, id, id2) =>
+        selected.type == type &&
+        selected.id == id &&
+        (id2 === undefined || selected.id2 == id2),
+      setSelected: (type, id, id2) => setSelected({ type, id, id2 }),
     }),
-    [viewMode, levelData, levelStump, isVr],
+    [viewMode, levelData, levelStump, isVr, selected],
   );
 
   return (
@@ -473,35 +487,49 @@ export default function LevelEditor() {
         {" - "}
         <button onClick={() => setIsVr(true)}>Enter VR</button>
       </div>
-      <Canvas
-        className={styles.canvas}
-        frameloop="demand"
-        shadows={shadows ? "percentage" : undefined}
-        linear
-        flat
-      >
-        {loadFailed.length ? (
-          <Error reason={loadFailed} />
-        ) : (
-          <LevelEditorContext.Provider value={context}>
-            <VR>
-              <ErrorBoundary
-                fallbackRender={(props) => <Error reason={props.error} />}
-              >
-                <Suspense fallback={<Loading />}>
-                  {levelStump ? (
-                    !levelData ? (
-                      <Loading level={level} />
-                    ) : (
-                      <Scene />
-                    )
-                  ) : null}
-                </Suspense>
-              </ErrorBoundary>
-            </VR>
-          </LevelEditorContext.Provider>
-        )}
-      </Canvas>
+      <LevelEditorContext.Provider value={context}>
+        <div className={styles.canvasContainer}>
+          <Canvas
+            className={styles.canvas}
+            frameloop="demand"
+            shadows={shadows ? "percentage" : undefined}
+            linear
+            flat
+            onPointerMissed={() =>
+              setSelected({
+                type: EditorSelectedType.None,
+                id: undefined,
+                id2: undefined,
+              })
+            }
+          >
+            {loadFailed.length ? (
+              <Error reason={loadFailed} />
+            ) : (
+              <VR>
+                <ErrorBoundary
+                  fallbackRender={(props) => <Error reason={props.error} />}
+                >
+                  <Suspense fallback={<Loading />}>
+                    {levelStump ? (
+                      !levelData ? (
+                        <Loading level={level} />
+                      ) : (
+                        <Scene />
+                      )
+                    ) : null}
+                  </Suspense>
+                </ErrorBoundary>
+              </VR>
+            )}
+          </Canvas>
+          {selected.type != EditorSelectedType.None && (
+            <div className={styles.properties}>
+              <SelectedPane selection={selected} />
+            </div>
+          )}
+        </div>
+      </LevelEditorContext.Provider>
     </div>
   );
 }

@@ -1,20 +1,26 @@
 import { useRef } from "react";
-import { DoubleSide, TextureLoader } from "three";
-import { useLoader } from "@react-three/fiber";
+import { Box3, DoubleSide, TextureLoader, Vector3 } from "three";
+import { ThreeEvent, useLoader } from "@react-three/fiber";
 import { Html } from "@react-three/drei";
 
-import type { GameObject, GameObjectTypes, Model } from "./types";
+import type { GameObject, GameObjectTypes, Model, Vec3Array } from "./types";
 import styles from "./LevelEditor.module.css";
 import { ModelElem } from "./Models";
 import setTextureDefaults from "./defaults";
 import SPRITE_INFO_FULL from "../../data/raw/sprite_info_full.json";
 import { Sprite } from "../../data/SpriteInfo";
-import useLevelEditor, { EditorViewMode } from "./useLevelEditor";
+import useLevelEditor, {
+  EditorSelectedType,
+  EditorViewMode,
+} from "./useLevelEditor";
 import { DefaultMaterial } from "./MaterialShader";
+import SelectedBbox from "./SelectedBbox";
 
 type DrawerProps = {
   object: GameObject;
-  position: [number, number, number];
+  position: Vec3Array;
+  selected: boolean;
+  setSelected: (event: ThreeEvent<MouseEvent>) => void;
 };
 
 function CharacterDrawer({
@@ -23,6 +29,8 @@ function CharacterDrawer({
   index,
   path,
   scale,
+  selected,
+  setSelected,
 }: {
   sprite: string;
   index?: string;
@@ -39,31 +47,59 @@ function CharacterDrawer({
   const sprite_data = SPRITE_INFO_FULL[
     sprite as keyof typeof SPRITE_INFO_FULL
   ] as Sprite;
+  const bbox =
+    sprite == "sprChar"
+      ? { x: 0, y: 0, width: 249, height: 418 }
+      : (sprite_data.bboxes[(index ?? 0) as number] ?? sprite_data.bbox);
 
   return (
-    <mesh
-      position={[
-        position[0],
-        position[1],
-        position[2] + (sprite_data.height / 4) * (scale ?? 1),
-      ]}
-      rotation={[Math.PI / 2, Math.PI, 0]}
-      castShadow
-      receiveShadow
-    >
-      <planeGeometry
-        args={[
-          (sprite_data.width / 2) * (scale ?? 1),
-          (sprite_data.height / 2) * (scale ?? 1),
+    <>
+      <mesh
+        onClick={setSelected}
+        position={[
+          position[0],
+          position[1],
+          position[2] + (sprite_data.height / 4) * (scale ?? 1),
         ]}
-      />
-      <DefaultMaterial
-        map={texture}
-        side={DoubleSide}
-        alphaTest={0.2}
-        transparent
-      />
-    </mesh>
+        rotation={[Math.PI / 2, Math.PI, 0]}
+        castShadow
+        receiveShadow
+      >
+        <planeGeometry
+          args={[
+            (sprite_data.width / 2) * (scale ?? 1),
+            (sprite_data.height / 2) * (scale ?? 1),
+          ]}
+        />
+        <DefaultMaterial
+          map={texture}
+          side={DoubleSide}
+          alphaTest={0.2}
+          transparent
+        />
+      </mesh>
+      {selected && (
+        <SelectedBbox
+          bbox={
+            new Box3(
+              new Vector3(
+                position[0] - bbox.width / 4,
+                position[1],
+                position[2],
+              ),
+              new Vector3(
+                position[0] + bbox.width / 4,
+                position[1],
+                position[2] + bbox.height / 2,
+              ),
+            )
+          }
+          position={[0, 0, 0]}
+          rotation={[0, 0, 0, "XYZ"]}
+          scale={[1, 1, 1]}
+        />
+      )}
+    </>
   );
 }
 
@@ -72,6 +108,8 @@ function ModelDrawer({
   model,
   palettes,
   position,
+  selected,
+  setSelected,
 }: { model: Model; palettes?: number } & DrawerProps) {
   model.x = model.x ?? -position[0];
   model.y = model.y ?? position[1];
@@ -84,10 +122,17 @@ function ModelDrawer({
       ),
     };
   }
-  return <ModelElem model={model} useFloorPos={false} />;
+  return (
+    <ModelElem
+      model={model}
+      useFloorPos={false}
+      selected={selected}
+      onClick={setSelected}
+    />
+  );
 }
 
-function TextDrawer({ position, object }: DrawerProps) {
+function TextDrawer({ position, object, selected, setSelected }: DrawerProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   const { viewMode } = useLevelEditor();
@@ -109,7 +154,7 @@ function TextDrawer({ position, object }: DrawerProps) {
       </Html>
       <mesh
         position={[position[0], position[1], position[2] + 24]}
-        onClick={() => console.log(object)}
+        onClick={setSelected}
         onPointerEnter={() => ref.current?.classList.add(styles.labelVisible)}
         onPointerLeave={() =>
           ref.current?.classList.remove(styles.labelVisible)
@@ -117,7 +162,7 @@ function TextDrawer({ position, object }: DrawerProps) {
         receiveShadow
       >
         <sphereGeometry args={[24]} />
-        <meshBasicMaterial color="red" />
+        <meshBasicMaterial color={selected ? "orange" : "red"} />
       </mesh>
     </>
   );
@@ -702,15 +747,26 @@ const OBJECT_DRAWER_MAP: Record<
 };
 
 export default function ObjectDrawers() {
-  const { levelData, getFloorPos } = useLevelEditor();
+  const { levelData, getFloorPos, isSelected, setSelected } = useLevelEditor();
   return levelData.objects_array?.map((object, index) => {
     const Component =
       OBJECT_DRAWER_MAP[object.object ?? "objNode"] ?? TextDrawer;
-    const position: [number, number, number] = [
+    const position: Vec3Array = [
       -(object.x ?? 0),
       object.y ?? 0,
       getFloorPos(object.x ?? 0, object.y ?? 0) + (object.z ?? 0),
     ];
-    return <Component key={index} object={object} position={position} />;
+    return (
+      <Component
+        key={index}
+        object={object}
+        position={position}
+        selected={isSelected(EditorSelectedType.Object, index)}
+        setSelected={(event) => {
+          setSelected(EditorSelectedType.Object, index);
+          event.stopPropagation();
+        }}
+      />
+    );
   });
 }

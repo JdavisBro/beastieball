@@ -7,9 +7,13 @@ import {
 import { useMemo } from "react";
 import { Earcut } from "three/src/extras/Earcut.js";
 
-import type { ShapeGroup, Shape, PaletteReference } from "./types";
+import type { ShapeGroup, Shape, PaletteReference, Vec3Array } from "./types";
 import { MaterialShader, WaterShiny } from "./MaterialShader";
-import useLevelEditor, { EditorViewMode } from "./useLevelEditor";
+import useLevelEditor, {
+  EditorSelectedType,
+  EditorViewMode,
+} from "./useLevelEditor";
+import { ThreeEvent } from "@react-three/fiber";
 
 function ShapeTexture({
   position,
@@ -18,16 +22,18 @@ function ShapeTexture({
   paletteTop,
   paletteSide,
   clipTop,
+  selected,
   onClick,
 }: {
   position: number[];
-  rotation?: [number, number, number];
+  rotation?: Vec3Array;
   geometry: BufferGeometry;
   thickness: number;
   paletteTop?: PaletteReference;
   paletteSide?: PaletteReference;
   clipTop?: boolean;
-  onClick?: React.MouseEventHandler;
+  selected: boolean;
+  onClick?: (event: ThreeEvent<MouseEvent>) => void;
 }) {
   return (
     <mesh
@@ -38,12 +44,16 @@ function ShapeTexture({
       receiveShadow
     >
       <primitive object={geometry} />
-      <MaterialShader
-        paletteTop={paletteTop}
-        paletteSide={paletteSide}
-        clipTop={clipTop}
-        doubleSide
-      />
+      {selected ? (
+        <meshPhongMaterial color="orange" />
+      ) : (
+        <MaterialShader
+          paletteTop={paletteTop}
+          paletteSide={paletteSide}
+          clipTop={clipTop}
+          doubleSide
+        />
+      )}
     </mesh>
   );
 }
@@ -76,9 +86,9 @@ export function createShapeGeometry(shape: Shape, thickness: number) {
 
   const insertTriangle = (
     index: number,
-    pos1: [number, number, number],
-    pos2: [number, number, number],
-    pos3: [number, number, number],
+    pos1: Vec3Array,
+    pos2: Vec3Array,
+    pos3: Vec3Array,
     up: boolean,
   ) => {
     const i3 = index * 3 * 3;
@@ -189,9 +199,13 @@ export function createShapeGeometry(shape: Shape, thickness: number) {
 function Shape({
   position,
   shape,
+  selected,
+  onClick,
 }: {
-  position: [number, number, number];
+  position: Vec3Array;
   shape: Shape;
+  selected: boolean;
+  onClick: (event: ThreeEvent<MouseEvent>) => void;
 }) {
   const shape_three = new ShapeThree();
 
@@ -259,7 +273,8 @@ function Shape({
         thickness={thickness}
         rotation={flat ? undefined : [-Math.PI / 2, 0, 0]}
         clipTop={shape.wall_collider}
-        onClick={() => console.log(shape)}
+        selected={selected}
+        onClick={onClick}
       />
       {shape.water ? (
         <mesh
@@ -269,6 +284,7 @@ function Shape({
             position[2] + (shape.z ?? 0) + 15,
           ]}
           receiveShadow
+          onClick={onClick}
         >
           <shapeGeometry args={[shape_three]} />
           <WaterShiny />
@@ -278,12 +294,24 @@ function Shape({
   ) : null;
 }
 
-function ShapeGroup({ shapeGroup }: { shapeGroup: ShapeGroup }) {
+function ShapeGroup({
+  shapeGroup,
+  groupIndex,
+}: {
+  shapeGroup: ShapeGroup;
+  groupIndex: number;
+}) {
+  const { isSelected, setSelected } = useLevelEditor();
   return shapeGroup.shapes_array?.map((shape, index) => (
     <Shape
       key={index}
       position={[shapeGroup.x ?? 0, shapeGroup.y ?? 0, shapeGroup.z ?? 0]}
       shape={shape}
+      selected={isSelected(EditorSelectedType.Shape, groupIndex, index)}
+      onClick={(event) => {
+        setSelected(EditorSelectedType.Shape, groupIndex, index);
+        event.stopPropagation();
+      }}
     />
   ));
 }
@@ -291,7 +319,7 @@ function ShapeGroup({ shapeGroup }: { shapeGroup: ShapeGroup }) {
 export default function ShapeGroups() {
   const { levelData } = useLevelEditor();
   return levelData.shape_groups_array?.map((shape_group, index) => (
-    <ShapeGroup key={index} shapeGroup={shape_group} />
+    <ShapeGroup key={index} shapeGroup={shape_group} groupIndex={index} />
   ));
 }
 

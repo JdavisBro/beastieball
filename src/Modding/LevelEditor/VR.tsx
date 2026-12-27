@@ -9,6 +9,7 @@ import {
   XR,
   XROrigin,
 } from "@react-three/xr";
+import { Vec3Array } from "./types";
 
 const VR_WORLD_SCALE = 0.005; // ALSO CHANGE IN LevelEditor.tsx
 
@@ -17,7 +18,7 @@ function Locomotion() {
   const player = levelData?.objects_array?.find(
     (object) => object.object == "objPlayer",
   );
-  const playerPos: [number, number, number] = player
+  const playerPos: Vec3Array = player
     ? [
         -(player.x ?? 0) * VR_WORLD_SCALE,
         1000,

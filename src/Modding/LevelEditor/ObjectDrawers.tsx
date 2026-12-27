@@ -288,7 +288,9 @@ const OBJECT_DRAWER_MAP: Record<
     <ModelDrawer
       model={{
         _: "class_model",
-        model_filename: "vending_machine",
+        model_filename: props.object.faded
+          ? "vending_machine_old"
+          : "vending_machine",
         z_angle: 90 + ((props.object.angle ?? 0) as number),
       }}
       {...props}

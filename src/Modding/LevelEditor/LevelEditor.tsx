@@ -394,6 +394,12 @@ export default function LevelEditor() {
     id: undefined,
     id2: undefined,
   });
+  const clearSelected = () =>
+    setSelected({
+      type: EditorSelectedType.None,
+      id: undefined,
+      id2: undefined,
+    });
 
   const navigate = useNavigate();
 
@@ -433,9 +439,11 @@ export default function LevelEditor() {
           Level:{" "}
           <select
             value={level}
-            onChange={(event) =>
-              navigate(`/modding/level/${event.currentTarget.value}`)
-            }
+            onChange={(event) => {
+              clearSelected();
+              setLevelData(undefined);
+              navigate(`/modding/level/${event.currentTarget.value}`);
+            }}
           >
             {WORLD_DATA.level_stumps_array
               .sort((a, b) => a.name.localeCompare(b.name))
@@ -495,13 +503,7 @@ export default function LevelEditor() {
             shadows={shadows ? "percentage" : undefined}
             linear
             flat
-            onPointerMissed={() =>
-              setSelected({
-                type: EditorSelectedType.None,
-                id: undefined,
-                id2: undefined,
-              })
-            }
+            onPointerMissed={() => clearSelected()}
           >
             {loadFailed.length ? (
               <Error reason={loadFailed} />

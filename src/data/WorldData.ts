@@ -52,6 +52,7 @@ export type MapIcon = {
 
 export type Portal = {
   destination?: string;
+  index?: number;
   direction?: number;
   door?: number | boolean;
   x?: number;

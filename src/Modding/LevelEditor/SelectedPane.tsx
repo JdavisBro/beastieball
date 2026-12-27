@@ -172,6 +172,7 @@ function PortalProperties({ index }: { index: number }) {
       <Property name="y2" value={portal.y2 ?? 0} />
       <Property name="z2" value={portal.z2 ?? 0} />
       <Property name="destination" value={portal.destination ?? ""} />
+      <Property name="index" value={portal.index ?? 0} />
       <Property name="direction" value={portal.direction ?? 0} />
       <Property name="door" value={!!portal.door} />
     </InfoBox>

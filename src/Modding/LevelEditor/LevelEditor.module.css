@@ -9,13 +9,38 @@
   flex-grow: 1;
 }
 
+.canvas canvas {
+  max-height: 100dvh;
+  max-height: 100vh;
+}
+
 .canvasContainer {
   display: flex;
   flex-grow: 1;
+  height: 100%;
+  max-height: 100%;
 }
 
 .properties {
   min-width: 20%;
+}
+
+@media all and (max-aspect-ratio: 1/1) and (max-width: 800px) {
+  .canvasContainer {
+    flex-direction: column;
+  }
+
+  .canvas:has(+ div) {
+    flex: 1 1 0;
+    max-height: 65%;
+  }
+
+  .properties {
+    min-width: auto;
+    max-height: 35%;
+    overflow-y: auto;
+    flex: 0 1 auto;
+  }
 }
 
 .property {

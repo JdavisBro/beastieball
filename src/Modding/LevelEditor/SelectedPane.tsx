@@ -142,7 +142,14 @@ function ObjectProperties({ index }: { index: number }) {
       {Object.keys(object)
         .filter((key) => !OBJECT_KEYS.includes(key))
         .map((key) => (
-          <Property name={key} value={object[key]} />
+          <Property
+            name={key}
+            value={
+              typeof object[key] == "object"
+                ? JSON.stringify(object[key])
+                : object[key]
+            }
+          />
         ))}
     </InfoBox>
   );

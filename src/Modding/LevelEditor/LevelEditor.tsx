@@ -360,6 +360,9 @@ export default function LevelEditor() {
   Object3D.DEFAULT_UP = new Vector3(0, 0, 1);
 
   const [levelData, setLevelData] = useState<undefined | LevelData>(undefined);
+  const [loadedLevelData, setLoadedLevelData] = useState<undefined | string>(
+    undefined,
+  );
   const [loadFailed, setLoadFailed] = useState("");
 
   const [shadows, setShadows] = useLocalStorage("levelEditorShadows", true);
@@ -368,24 +371,6 @@ export default function LevelEditor() {
     level != undefined
       ? WORLD_DATA.level_stumps_array.find((stump) => stump.name == level)
       : undefined;
-
-  useEffect(() => {
-    setLevelData(undefined);
-    if (levelStump == undefined) return;
-    const level_prefix = AREA_ID_DIRS[(levelStump.area_id ?? -1) + 1];
-    fetch(
-      `${import.meta.env.VITE_DATA_URL}world_data/${level_prefix}${level}.json`,
-    )
-      .then((res) => res.json())
-      .then((data) => {
-        setLevelData(ParseLevelData(data, []) as LevelData);
-        setLoadFailed("");
-      })
-      .catch((reason) => {
-        setLoadFailed((reason as TypeError).message);
-        setLevelData(undefined);
-      });
-  }, [level]);
 
   const [viewMode, setViewMode] = useState(EditorViewMode.VisiblePlusObjects);
 
@@ -400,6 +385,26 @@ export default function LevelEditor() {
       id: undefined,
       id2: undefined,
     });
+
+  useEffect(() => {
+    clearSelected();
+    if (levelStump == undefined) return;
+    const level_prefix = AREA_ID_DIRS[(levelStump.area_id ?? -1) + 1];
+    fetch(
+      `${import.meta.env.VITE_DATA_URL}world_data/${level_prefix}${level}.json`,
+    )
+      .then((res) => res.json())
+      .then((data) => {
+        setLevelData(ParseLevelData(data, []) as LevelData);
+        setLoadedLevelData(level);
+        setLoadFailed("");
+      })
+      .catch((reason) => {
+        setLevelData(undefined);
+        setLoadedLevelData("");
+        setLoadFailed((reason as TypeError).message);
+      });
+  }, [level]);
 
   const navigate = useNavigate();
 
@@ -419,6 +424,8 @@ export default function LevelEditor() {
     }),
     [viewMode, levelData, levelStump, isVr, selected],
   );
+
+  const isLevelLoading = !levelData || loadedLevelData != level;
 
   return (
     <div className={styles.container}>
@@ -442,6 +449,7 @@ export default function LevelEditor() {
             onChange={(event) => {
               clearSelected();
               setLevelData(undefined);
+              setLoadedLevelData("");
               navigate(`/modding/level/${event.currentTarget.value}`);
             }}
           >
@@ -514,7 +522,7 @@ export default function LevelEditor() {
                 >
                   <Suspense fallback={<Loading />}>
                     {levelStump ? (
-                      !levelData ? (
+                      isLevelLoading ? (
                         <Loading level={level} />
                       ) : (
                         <Scene />
@@ -525,7 +533,7 @@ export default function LevelEditor() {
               </VR>
             )}
           </Canvas>
-          {selected.type != EditorSelectedType.None && (
+          {!isLevelLoading && selected.type != EditorSelectedType.None && (
             <div className={styles.properties}>
               <SelectedPane selection={selected} />
             </div>

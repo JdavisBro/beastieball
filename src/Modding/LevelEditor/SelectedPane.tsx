@@ -4,17 +4,25 @@ import useLevelEditor, {
   EditorSelectedType,
 } from "./useLevelEditor";
 import styles from "./LevelEditor.module.css";
+import { useNavigate } from "react-router-dom";
 
 function Property({
   name,
   value,
+  buttonText,
+  handleButtonPress,
 }: {
   name: string;
   value: string | number | boolean;
+  buttonText?: string;
+  handleButtonPress?: () => void;
 }) {
   return (
     <label className={styles.property}>
       {name}: <input type="text" readOnly value={String(value)} />
+      {buttonText && handleButtonPress && (
+        <button onClick={handleButtonPress}>{buttonText}</button>
+      )}
     </label>
   );
 }
@@ -72,6 +80,7 @@ function ShapeProperties({
   const shapeGroup = levelData.shape_groups_array[groupIndex];
   if (!shapeGroup.shapes_array) return null;
   const shape = shapeGroup.shapes_array[index];
+  if (!shape) return null;
 
   return (
     <>
@@ -149,6 +158,7 @@ function ModelProperties({ index }: { index: number }) {
 
   if (!levelData.models_array) return null;
   const model = levelData.models_array[index];
+  if (!model) return null;
 
   return (
     <InfoBox header="Model">
@@ -195,6 +205,7 @@ function ObjectProperties({ index }: { index: number }) {
 
   if (!levelData.objects_array) return null;
   const object = levelData.objects_array[index];
+  if (!object) return null;
 
   return (
     <InfoBox header="Object">
@@ -219,8 +230,10 @@ const PORTAL_KEYS = [
 
 function PortalProperties({ index }: { index: number }) {
   const { levelStump } = useLevelEditor();
+  const navigate = useNavigate();
 
   const portal = levelStump.portals_array[index];
+  if (!portal) return null;
 
   return (
     <InfoBox header="Portal">
@@ -233,7 +246,14 @@ function PortalProperties({ index }: { index: number }) {
       <Property name="x2" value={portal.x2 ?? 0} />
       <Property name="y2" value={portal.y2 ?? 0} />
       <Property name="z2" value={portal.z2 ?? 0} />
-      <Property name="destination" value={portal.destination ?? ""} />
+      <Property
+        name="destination"
+        value={portal.destination ?? ""}
+        buttonText="Go"
+        handleButtonPress={() =>
+          navigate(`/modding/level/${portal.destination ?? ""}`)
+        }
+      />
       <Property name="index" value={portal.index ?? 0} />
       <Property name="direction" value={portal.direction ?? 0} />
       <Property name="door" value={!!portal.door} />
